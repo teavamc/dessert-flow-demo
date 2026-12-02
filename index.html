@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="demo-revision" content="three-screen-flow-v3-1">
+<meta name="demo-revision" content="product-cards-v4">
 <title>手作甜品 · 产品动线原型</title>
 <style>
 :root{--paper:#fff;--bg:#f5f5f6;--ink:#24272d;--muted:#60656e;--rule:#e9e9ec;--soft:#f2f2f4;--tint:#24658f;--shadow:0 8px 26px rgba(40,45,60,.07);font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--bg)}
@@ -128,6 +128,41 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:i
  .canvas .intro-top{position:sticky;top:0;z-index:12;background:#f5f5f6;padding-block:4px;min-height:50px}
  .overview-back{font-size:12px;padding:6px 10px;gap:5px}.overview-back svg{width:15px;height:15px}
 }
+/* Product screens: the surrounding HTML presentation is unchanged. */
+.tone-0{--wash:#eef5fc;--tint-end:#e4eefb;--wash-border:#d8e6f4;--wash-ink:#385b7c}
+.tone-1{--wash:#f1f7eb;--tint-end:#e7f0e5;--wash-border:#dce8d8;--wash-ink:#4d6550}
+.tone-2{--wash:#fdf3e8;--tint-end:#fae9de;--wash-border:#efdfd1;--wash-ink:#795949}
+.tone-3{--wash:#f5f1fb;--tint-end:#ece5f6;--wash-border:#e8dff1;--wash-ink:#695776}
+.tone-4{--wash:#fcf0f3;--tint-end:#f7e7ee;--wash-border:#efdee7;--wash-ink:#785768}
+.tone-5{--wash:#edf7f7;--tint-end:#e0efef;--wash-border:#dbeae9;--wash-ink:#44696a}
+.drop-card,.arrival-card,.stock-tile{background:linear-gradient(140deg,var(--wash,#f5f6f7),var(--tint-end,#f0f1f4));border:1px solid var(--wash-border,#e8e9ec);color:var(--ink)}
+.pills-note{font-size:11px;color:var(--muted);white-space:nowrap}.product-plan .subtitle{margin-bottom:11px}
+.plan-stack{display:grid;gap:9px;max-height:231px;overflow:auto;scrollbar-width:thin;scrollbar-color:#cbd4df transparent;scroll-padding-top:0;scroll-snap-type:y proximity;padding:0 3px 2px 0}
+.drop-card{scroll-snap-align:start;border-radius:16px;padding:11px 12px 7px;min-width:0;box-shadow:0 2px 4px #2f4a5909;overflow-wrap:anywhere}
+.drop-eyebrow{color:var(--wash-ink);font-size:11px;font-weight:730}.drop-eyebrow span:last-child{white-space:nowrap;font-size:10px;font-variant-numeric:tabular-nums}
+.drop-time{margin:4px 0 1px;align-items:flex-end}.drop-time>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 7px}
+.drop-time time{font-size:32px;line-height:1;letter-spacing:-.045em;font-weight:780;font-variant-numeric:tabular-nums;color:#232a35}
+.drop-day{color:var(--wash-ink);font-size:12px;font-weight:720;white-space:nowrap}
+.drop-remind{border:1px solid var(--wash-border);background:#ffffff97;color:var(--wash-ink);font-weight:730;border-radius:999px;padding:6px 9px;min-height:36px;white-space:nowrap;font-size:11px}
+.drop-remind[aria-pressed=true]{background:#fff}.drop-card h3{font-size:18px;margin:2px 0 0}.drop-card .link{font-size:12px;color:var(--wash-ink);padding:7px 0}.drop-card .card-links{margin:3px 0 0}
+.arrival-list{display:grid;gap:13px}.arrival-node{min-width:0}.arrival-head{align-items:center;min-height:28px;margin-bottom:5px}.arrival-head strong{font-size:14px}.arrival-date,.arrival-count{font-size:10px;color:var(--muted);white-space:nowrap}.arrival-count{margin-left:7px;border-left:1px solid #dddfe4;padding-left:7px}
+.arrival-controls{display:flex;gap:4px}.arrival-nav{font-size:17px;line-height:1;background:#f0f1f4;border:1px solid #e9eaec;border-radius:999px;width:26px;height:26px;padding:0;color:#3b566e}
+.arrival-lane{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 15px)/4);gap:5px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#cbd4df transparent;padding-bottom:3px;overscroll-behavior-x:contain}
+.arrival-card{min-width:0;display:grid;align-content:start;gap:1px;text-align:left;padding:7px 5px 5px;border-radius:10px;min-height:72px;scroll-snap-align:start}
+.arrival-card:focus-visible{outline-offset:-2px}.arrival-shop,.arrival-kind,.stock-tile-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.arrival-shop{font-weight:730;font-size:10.5px}.arrival-kind{font-size:9px;color:var(--wash-ink)}.arrival-card strong{margin-top:2px;font-size:17px;font-variant-numeric:tabular-nums;line-height:1.15}.arrival-card strong small{font-size:9px;font-weight:550;color:var(--wash-ink)}
+.order-kicker,.order-codes{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.order-kicker{margin:0 0 4px}.order-codes{margin-top:3px}.order-products{list-style:none;padding:5px 0 0;margin:5px 0 0;border-top:1px solid var(--rule);display:grid;gap:2px;font-size:12px}
+.order-products li{display:flex;justify-content:space-between;gap:4px}.order-products li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.order-products li small{white-space:nowrap;color:var(--muted);font-size:10px}.order-more-products{font-size:10px;color:var(--muted)}
+.order-detail-meta{display:grid;gap:2px;margin:0}.order-detail-meta div{display:grid;grid-template-columns:95px minmax(0,1fr);gap:5px;padding:4px 0;border-bottom:1px solid var(--rule);font-size:12px}.order-detail-meta dt{color:var(--muted)}.order-detail-meta dd{margin:0;overflow-wrap:anywhere;font-weight:650}.order-detail-lines{margin:0}
+.batch-row .product-field{margin-bottom:7px}.batch-row input[name=product]{font-weight:500}.fields .wording{font-size:11px;font-weight:500;color:var(--muted)}
+.stock-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 9px}.stock-tile{display:grid;gap:3px;text-align:left;border-radius:13px;padding:9px 8px 7px;min-width:0;color:var(--ink)}
+.stock-tile:hover{border-color:var(--wash-ink)}.stock-tile[aria-expanded=true]{border-color:var(--wash-ink);box-shadow:0 0 0 1px var(--wash-ink) inset}.stock-tile-name{font-size:13px;font-weight:750}.stock-tile-qty{font-size:24px;line-height:1.05;font-weight:740;font-variant-numeric:tabular-nums}.stock-tile-qty small{font-size:10px;color:var(--wash-ink)}.stock-tile-sub{color:var(--wash-ink);font-size:10px;display:flex;justify-content:space-between;gap:4px;white-space:nowrap}
+.stock-selected{padding:0;overflow:hidden}.stock-selected .section-title{padding:8px 11px;margin:0;font-size:13px}.stock-selected .stock-ref{font-size:11px;padding:3px 0;text-align:left}
+.body{touch-action:auto}.body:has(#fridge-content){touch-action:pan-y}
+.board-phone .plan-stack{max-height:145px;gap:6px}.board-phone .drop-card{border-radius:10px;padding:7px 7px 4px}.board-phone .drop-card h3{font-size:13px}.board-phone .drop-time time{font-size:20px}.board-phone .drop-day,.board-phone .drop-eyebrow,.board-phone .drop-eyebrow span:last-child{font-size:8px}.board-phone .drop-remind{font-size:8px;min-height:24px;padding:3px 6px}.board-phone .drop-card .link{font-size:8px;padding:3px 0}
+.board-phone .arrival-list{gap:4px}.board-phone .arrival-head{min-height:20px;margin-bottom:3px}.board-phone .arrival-head strong{font-size:10px}.board-phone .arrival-date,.board-phone .arrival-count{font-size:8px}.board-phone .arrival-card{border-radius:7px;padding:4px 3px;min-height:51px}.board-phone .arrival-shop,.board-phone .arrival-kind{font-size:7px}.board-phone .arrival-card strong{font-size:12px}.board-phone .arrival-card strong small{font-size:7px}.board-phone .arrival-nav{width:18px;height:18px;font-size:12px}
+.board-phone .order-products,.board-phone .order-codes,.board-phone .order-kicker{font-size:8px}.board-phone .order-products li small,.board-phone .order-more-products{font-size:7px}
+.board-phone .stock-grid{gap:4px}.board-phone .stock-tile{padding:5px;border-radius:8px;gap:2px}.board-phone .stock-tile-name{font-size:10px}.board-phone .stock-tile-qty{font-size:16px}.board-phone .stock-tile-qty small,.board-phone .stock-tile-sub{font-size:8px}.board-phone .stock-selected .section-title{padding:6px 8px;margin:0}
 </style>
 </head>
 <body>
@@ -139,7 +174,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:i
   <p>什么时候买、还有什么没到、冰箱里剩多少。各看一屏，整条动线不用重填。</p>
   <button type="button" class="btn primary" id="start-flow">从记开团开始 <span aria-hidden="true">↗</span></button>
  </div>
- <div class="board-section"><div><strong>三屏总览</strong><span>同一个示例：已收 4 / 5 个，尚未扣减库存</span></div><span>点任一屏，直接试用 <i aria-hidden="true">↓</i></span></div>
+ <div class="board-section"><div><strong>三屏总览</strong><span>示例包含多场开团、同日多笔到货和已入库商品</span></div><span>点任一屏，直接试用 <i aria-hidden="true">↓</i></span></div>
  <nav class="board-nav" aria-label="浏览页面预览"><button type="button" data-peek="plan">01 计划</button><button type="button" data-peek="order">02 订单</button><button type="button" data-peek="fridge">03 冰箱</button></nav>
  <div class="showcase" id="showcase"></div>
  <footer class="board-footer"><span>示例和我的记录相互独立</span><span>仅保存在当前浏览器 · 不连接服务器、不发送提醒</span></footer>
@@ -176,7 +211,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:i
 <div id="announce" class="visually-hidden" role="status" aria-live="polite"></div>
 <script>
 'use strict';
-const $=id=>document.getElementById(id), day=86400000, k2='handmade-flow-v2', k1='handmade-flow-v1', sampleKey='handmade-flow-sample-v3', flowKey='handmade-flow-guided-v3';
+const $=id=>document.getElementById(id), day=86400000, k2='handmade-flow-v2', k1='handmade-flow-v1', sampleKey='handmade-flow-sample-v4', flowKey='handmade-flow-guided-v3';
 const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const name=v=>String(v??'').trim().replace(/\s+/g,' ');
 const ident=v=>name(v).normalize('NFKC').toLowerCase();
@@ -209,8 +244,7 @@ const rest=l=>l.qty-l.got;
 const pending=o=>add(o.lines,rest);
 const total=o=>add(o.lines,l=>l.qty);
 const money=v=>v==null?'未填写':'¥'+Number(v).toLocaleString('zh-CN',{maximumFractionDigits:2});
-const sku=({shop,type,flavor})=>JSON.stringify([shop,type,flavor||'']);
-const typeName=l=>l.type+(l.flavor?' · '+l.flavor:'');
+const sku=({shop,type,product,flavor})=>JSON.stringify([shop,type,ident(product||type),ident(flavor||'')]);
 const eventQty=key=>add(state.events.filter(e=>sku(e)===key),e=>e.delta);
 const demo=()=>get(state.batches,state.demoBatch);
 const plan=()=>get(state.plans,state.demoPlan);
@@ -229,24 +263,44 @@ const section=(title,body,action='')=>'<section class="section"><header class="b
 const empty=s=>'<p class="zero">'+s+'</p>';
 const icon={plan:'<rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v5m10-5v5M3 10h18"/>',order:'<rect x="3" y="5" width="18" height="15" rx="4"/><path d="M3 10h18m-11 4h4"/>',fridge:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M6 10h12M9 13v4"/>'};
 const route={plan:'计划',order:'订单',fridge:'冰箱'};
-function planCard(p,when,feature=false){
+const hueAt=(i,n=0)=>'tone-'+((i+n)%6);
+const dateTitle=d=>d===iso()?'今天':d===future(1)?'明天':d?fmt(d):'日期待定';
+const clockPart=d=>d?.slice(11,16)||'待公布';
+function planCard(p,when,i=0,n=1){
  const time=p.opens?fmt(p.opens):'时间未公布';
- const links='<div class="row card-links">'+b(when==='unknown'?'补时间':'编辑计划','plan-edit',p.id,'link')+b('买到了，记待收','batch-from',p.id,'link')+(p.link&&/^https?:\/\//i.test(p.link)?'<a class="link" href="'+esc(p.link)+'" target="_blank" rel="noopener noreferrer">开团链接</a>':'')+'</div>';
- const title='<h3 class="serif">'+esc(p.legacyTitle||p.type)+'</h3><p class="byline">'+esc(p.shop)+(p.budget!=null?' · 预算 '+money(p.budget):'')+'</p>';
- if(feature)return '<article class="card plan-card plan-feature"><span class="tag event">'+time+' 开团</span>'+title+
-  '<div class="between card-actions">'+b(p.remind?'提醒已设':'开团前提醒我','remind',p.id,'btn')+'</div>'+links+'</article>';
- return '<article class="plan-compact" data-plan="'+esc(p.id)+'"><div>'+title+'</div><span class="small">'+time+'</span>'+links+'</article>';
+ const links='<div class="row card-links">'+b(when==='unknown'?'补时间':'编辑','plan-edit',p.id,'link')+b('买到了，记待收','batch-from',p.id,'link')+(p.link&&/^https?:\/\//i.test(p.link)?'<a class="link" href="'+esc(p.link)+'" target="_blank" rel="noopener noreferrer">开团链接</a>':'')+'</div>';
+ if(when==='future')return '<article class="drop-card '+hueAt(i)+'" data-plan="'+esc(p.id)+'">'+
+  '<div class="between drop-eyebrow"><span>'+esc(p.shop)+'</span><span>'+String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')+'</span></div>'+
+  '<div class="between drop-time"><div><span class="drop-day">'+dateTitle(p.opens.slice(0,10))+'</span><time datetime="'+esc(p.opens)+'">'+esc(clockPart(p.opens))+'</time></div>'+b(p.remind?'已设提醒':'提醒我','remind',p.id,'drop-remind','aria-pressed="'+!!p.remind+'"')+'</div>'+
+  '<h3 class="serif">'+esc(p.legacyTitle||p.type)+'</h3>'+ (p.budget!=null?'<p class="small">预算 '+money(p.budget)+'</p>':'')+links+'</article>';
+ return '<article class="plan-compact" data-plan="'+esc(p.id)+'"><div><h3 class="serif">'+esc(p.legacyTitle||p.type)+'</h3><p class="byline">'+esc(p.shop)+'</p></div><span class="small">'+time+'</span>'+links+'</article>';
+}
+function groupArrivals(arrivals){
+ if(!arrivals.length)return empty('有待收订单时，会在这里显示预计到货。');
+ const groups=new Map(), today=iso();
+ for(const o of arrivals){const key=o.eta||'';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(o);}
+ return '<div class="arrival-list">'+[...groups].map(([date,orders],gi)=>{
+  const title=dateTitle(date), number=orders.length, controls=number>4?
+   '<div class="arrival-controls">'+b('‹','arrival-scroll','prev','arrival-nav','aria-label="上一组 '+esc(title)+'到货" disabled')+b('›','arrival-scroll','next','arrival-nav','aria-label="下一组 '+esc(title)+'到货"')+'</div>':'';
+  return '<section class="arrival-node"><header class="between arrival-head"><div><strong>'+title+'</strong>'+(['今天','明天'].includes(title)?'<span class="arrival-date"> '+fmt(date)+'</span>':date&&date<today?'<span class="arrival-date"> 已过预计日</span>':'')+'<span class="arrival-count">'+number+' 批</span></div>'+controls+'</header>'+
+   '<div class="arrival-lane" role="group" aria-label="'+esc(title)+'的到货订单">'+orders.map((o,i)=>{
+    const n=pending(o), first=o.lines.find(l=>rest(l)>0);
+    const type=first?.type||'甜品', kinds=new Set(o.lines.filter(l=>rest(l)>0).map(l=>l.type)).size;
+    return '<button type="button" class="arrival-card '+hueAt(i,gi)+'" data-a="forecast-order" data-id="'+esc(o.id)+'" aria-label="'+esc('查看 '+o.shop+' '+n+' 个待收')+'"><span class="arrival-shop">'+esc(o.shop)+'</span><span class="arrival-kind">'+esc(type)+(kinds>1?' 等':'')+'</span><strong>'+n+'<small> 个</small></strong></button>';
+   }).join('')+'</div></section>';
+ }).join('')+'</div>';
 }
 function paintPlan(){
  const now=Date.now(), active=state.plans.filter(p=>!state.batches.some(o=>o.plan===p.id));
  const timed=active.filter(p=>p.opens).sort((a,b)=>a.opens.localeCompare(b.opens));
  const soon=timed.filter(p=>new Date(p.opens)>now), recent=timed.filter(p=>new Date(p.opens)<=now&&now-new Date(p.opens)<day).reverse(), past=timed.filter(p=>now-new Date(p.opens)>=day).reverse(), unknown=active.filter(p=>!p.opens);
- const arrivals=state.batches.filter(pending).sort((a,b)=>(a.eta||'9999').localeCompare(b.eta||'9999'));
- const forecast=arrivals.length?'<div class="timeline">'+arrivals.slice(0,3).map(o=>'<div class="tick"><div class="between"><strong>'+(o.eta?fmt(o.eta):'到货日期待定')+'</strong>'+b(pending(o)+' 个待收 ›','forecast-order',o.id,'link','aria-label="'+esc('查看 '+o.shop+' '+pending(o)+' 个待收')+'"')+'</div><p class="byline">'+esc(o.shop)+' · '+linesSummary(o.lines,rest)+'</p></div>').join('')+'</div>':empty('有待收订单时，会在这里显示预计到货。');
- return head('接下来',soon.length?'下一场开团与待收提醒':'近期的开团与预计到货',b('＋ 记开团','plan-new','','pill'))+
- section('即将开团',soon.length?soon.map((p,i)=>planCard(p,'future',i===0)).join(''):empty('看到店家的预告，就记一条开团计划。'))+
+ const today=iso(), rank=o=>!o.eta?2:o.eta<today?1:0;
+ const arrivals=state.batches.filter(pending).sort((a,b)=>rank(a)-rank(b)||(a.eta||'9999').localeCompare(b.eta||'9999'));
+ const upcoming=soon.length?'<div class="plan-stack" '+(soon.length>1?'tabindex="0" role="region" aria-label="即将开团的卡片，可上下滚动"':'')+'>'+soon.map((p,i)=>planCard(p,'future',i,soon.length)).join('')+'</div>':empty('看到店家的预告，就记一条开团计划。');
+ return head('接下来','开团与预计到货',b('＋ 记开团','plan-new','','pill'))+
+ section('即将开团',upcoming,soon.length?'<span class="pills-note">'+soon.length+' 场'+(soon.length>1?' · 上下滑动':'')+'</span>':'')+
+ section('预计到货',groupArrivals(arrivals),arrivals.length?'<span class="pills-note">'+arrivals.length+' 批待收</span>':'')+
  (recent.length?section('已开团 · 24 小时内',recent.map(p=>planCard(p,'recent')).join('')):'')+
- section('预计到货',forecast)+
  (unknown.length?section('开团时间待公布',unknown.map(p=>planCard(p,'unknown')).join('')):'')+
  (past.length?'<details class="quiet-details" '+(archiveOpen?'open':'')+' id="archive"><summary>更早的开团 · '+past.length+'</summary>'+past.map(p=>planCard(p,'old')).join('')+'</details>':'')+
  '<div class="plan-settings">'+b('常用资料','settings','','link')+'</div>';
@@ -256,26 +310,70 @@ function linesSummary(lines,value){
  for(const l of lines){const q=value(l);if(q)group.set(l.type,(group.get(l.type)||0)+q);}
  return [...group].map(([type,q])=>esc(type)+' ×'+q).join('　');
 }
+const channels=['','拼多多','小红书','抖音','淘宝','微店','其他'];
+const productName=l=>l.product||l.type;
+const typeName=l=>productName(l)+(l.flavor?' · '+l.flavor:'');
+const orderID=s=>String(s??'').trim();
 function paintOrders(){
  const all=state.batches, open=all.filter(pending), list=(orderView==='all'?all:open).slice().sort((a,b)=>(a.eta||'9999').localeCompare(b.eta||'9999'));
+ const shopHeader=o=>'<div><h3 class="serif">'+esc(o.shop)+'</h3><div class="order-kicker">'+esc(o.platform||'未填平台')+(o.carrier?' · '+esc(o.carrier):'')+'</div></div>';
  return head('待收货',open.length+' 批 · '+add(open,pending)+' 个还没收到',b('＋ 记待收','batch-new','','pill'))+
  '<div class="row filters">'+b('待收货','order-view','pending',orderView==='pending'?'filter active':'filter','aria-pressed="'+(orderView==='pending')+'"')+b('全部','order-view','all',orderView==='all'?'filter active':'filter','aria-pressed="'+(orderView==='all')+'"')+'</div>'+
  (list.length?list.map(o=>{
   const n=pending(o), sum=total(o), got=sum-n;
-  return '<article class="card order-card" data-batch="'+esc(o.id)+'"><div class="between"><h3 class="serif">'+esc(o.shop)+'</h3><span class="tag '+(n>0&&got>0?'event':'')+'">'+(n===sum?'待收':n?'部分到货':'已收齐')+'</span></div>'+
+  const leading=o.lines.slice(0,2).map(l=>'<li><span>'+esc(typeName(l))+'</span><small>'+esc(l.type)+' · ×'+l.qty+'</small></li>').join('');
+  const code=o.orderRef||o.tracking?'<p class="order-codes">'+(o.orderRef?'订单号 '+esc(o.orderRef):'')+(o.orderRef&&o.tracking?'　':'')+(o.tracking?'运单号 '+esc(o.tracking):'')+'</p>':'';
+  return '<article class="card order-card" data-batch="'+esc(o.id)+'"><div class="between">'+shopHeader(o)+'<span class="tag '+(n>0&&got>0?'event':'')+'">'+(n===sum?'待收':n?'部分到货':'已收齐')+'</span></div>'+
    '<div class="between meta-row"><span>'+(n?(o.eta?'预计 '+fmt(o.eta):'到货日期待定'):'已全部入库')+'</span><span>已收 '+got+' / '+sum+'</span></div>'+
-   (n?'<div class="bar" aria-hidden="true"><i style="width:'+(sum?got/sum*100:0)+'%"></i></div><p class="remaining"><strong>还差 '+linesSummary(o.lines,rest)+'</strong></p>':'<p class="byline">'+linesSummary(o.lines,l=>l.qty)+'</p>')+
-   (o.ship?'<p class="small">预计发货 '+fmt(o.ship)+(o.end&&o.end!==o.ship?' 至 '+fmt(o.end):'')+'</p>':'')+
-   '<div class="between card-actions"><div class="row card-links">'+b('明细','batch-details',o.id,'link','aria-label="查看明细"')+(n?b('改日期','date-edit',o.id,'link'):'')+'</div>'+(n?b('确认到货','receive',o.id,'btn primary'):'')+'</div></article>';
+   (n?'<div class="bar" aria-hidden="true"><i style="width:'+(sum?got/sum*100:0)+'%"></i></div><p class="remaining"><strong>还差 '+linesSummary(o.lines,rest)+'</strong></p>':'')+
+   '<ul class="order-products" aria-label="商品列表">'+leading+(o.lines.length>2?'<li class="order-more-products">另有 '+(o.lines.length-2)+' 行商品</li>':'')+'</ul>'+code+
+   '<div class="between card-actions"><div class="row card-links">'+b('明细','batch-details',o.id,'link','aria-label="查看明细"')+b('订单信息','date-edit',o.id,'link')+'</div>'+(n?b('确认到货','receive',o.id,'btn primary'):'')+'</div></article>';
  }).join(''):empty('记一批已买的甜品，就能在这里跟进到货。'));
 }
 function totals(){
  const map=new Map();
- for(const e of state.events){const key=sku(e), v=map.get(key)||{...e,key,count:0};v.count+=e.delta;map.set(key,v);}
+ for(const e of state.events){const key=sku(e), source=lineSource(e), v=map.get(key)||{...e,type:source.type,product:source.product,flavor:source.flavor,key,count:0};v.count+=e.delta;map.set(key,v);}
  return [...map.values()].filter(e=>e.count>0);
 }
 const select=(a,label,list,value)=>'<label class="visually-hidden" for="'+a+'">'+label+'</label><select id="'+a+'" class="filter" data-filter="'+a+'">'+list.map(([x,y])=>'<option value="'+esc(x)+'" '+(x===value?'selected':'')+'>'+esc(y)+'</option>').join('')+'</select>';
 const choices=(list,key)=>[...new Set(list.map(e=>e[key]))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
+function renderStockGroups(shown,all){
+ const undo=get(all,state.undo), groups=new Map();
+ for(const e of shown){if(!groups.has(e[mode]))groups.set(e[mode],[]);groups.get(e[mode]).push(e);}
+ const visible=[...groups.keys()].sort((a,b)=>b===sampleType?1:a===sampleType?-1:a.localeCompare(b,'zh-CN'));
+ const chosen=visible.find(k=>expanded.has(k)), selected=groups.get(chosen);
+ const notice=undo?'<div class="toast between"><span>已吃掉 '+esc(typeName(undo))+' 1 个</span>'+b('撤销','undo','','link')+'</div>':'';
+ if(!groups.size)return notice+empty('这里还没有库存。确认到货后才会计入。');
+ const grid='<div class="stock-grid">'+visible.map((key,i)=>{
+  const ex=key===chosen, items=groups.get(key), qty=add(items,e=>e.count), distinct=new Set(items.map(e=>mode==='type'?e.shop:e.type)).size;
+  return '<button type="button" class="stock-tile '+hueAt(i)+'" data-a="group" data-id="'+esc(key)+'" aria-expanded="'+ex+'"'+(ex?' aria-controls="stock-selected"':'')+'><span class="stock-tile-name">'+esc(key)+'</span><span class="stock-tile-qty">'+qty+' <small>个</small></span><span class="stock-tile-sub">'+distinct+(mode==='type'?' 家店':' 个品类')+' <span aria-hidden="true">'+(ex?'▴':'›')+'</span></span></button>';
+ }).join('')+'</div>';
+ const detail=selected?'<section class="card stock-selected" id="stock-selected" aria-label="'+esc(chosen)+'明细"><h3 class="section-title">'+esc(chosen)+'明细</h3>'+
+ selected.map(e=>'<div class="between stock-line"><div><strong>'+esc(typeName(e))+'</strong><p class="small">'+esc(mode==='type'?e.shop:e.type)+'</p>'+stockReferences(e.key)+'</div><span class="line-qty">'+e.count+' 个</span>'+b('−1','eat',e.key,'btn eat','aria-label="'+esc('吃掉一个 '+typeName(e)+' '+e.shop)+'"')+'</div>').join('')+'</section>':'';
+ return notice+grid+detail;
+}
+function stockReferences(key){
+ const refs=sourceEntries(key).filter(x=>x.qty>0&&x.item.batch).map(x=>x.item.batch);
+ const ids=[...new Set(refs)], o=ids.length?get(state.batches,ids[0]):null;
+ if(!o)return '';
+ return b(ids.length===1?'来源订单':'来源订单 '+ids.length+' 笔','stock-order',key,'link stock-ref');
+}
+function sourceEntries(key){
+ const groups=new Map();
+ for(const e of state.events){if(sku(e)!==key)continue;
+  const id=JSON.stringify([e.batch??null,e.lineId??null]);
+  if(!groups.has(id))groups.set(id,{qty:0,item:e});
+  groups.get(id).qty+=e.delta;
+ }
+ return [...groups.values()];
+}
+function stockOrderDetail(key){
+ const refs=sourceEntries(key).filter(x=>x.qty>0&&x.item.batch);
+ const detailsByOrder=new Map();
+ for(const r of refs){const o=get(state.batches,r.item.batch);if(o){if(!detailsByOrder.has(o.id))detailsByOrder.set(o.id,{o,qty:0});detailsByOrder.get(o.id).qty+=r.qty;}}
+ if(detailsByOrder.size===1){details(detailsByOrder.values().next().value.o);return;}
+ openDialog('库存来源订单','<ul class="history">'+[...detailsByOrder.values()].map(({o,qty})=>'<li><strong>'+esc(o.shop)+'</strong><p class="small">'+esc([o.platform,o.orderRef,'剩 '+qty+' 个'].filter(Boolean).join(' · '))+'</p></li>').join('')+'</ul>','完成',()=>{});
+}
 function paintFridge(){
  const labels=[['stock','库存'],['history','变动记录']];
  const tabs='<div class="seg" role="tablist" aria-label="冰箱视图">'+labels.map(([key,label])=>b(label,'sub',key,'','role="tab" id="tab-'+key+'" aria-controls="fridge-content" aria-selected="'+(view===key)+'"')).join('')+'</div>';
@@ -286,14 +384,7 @@ function paintFridge(){
  if(view==='history'||mode==='shop')controls+=select('type','品类',[['','全部品类'],...choices(all,'type').map(x=>[x,x])],typeFilter);
  let content='';
  if(view==='stock'){
-  const undo=get(all,state.undo), groups=new Map();
-  for(const e of shown){if(!groups.has(e[mode]))groups.set(e[mode],[]);groups.get(e[mode]).push(e);}
-  content=(undo?'<div class="toast between"><span>已吃掉 '+esc(typeName(undo))+' 1 个</span>'+b('撤销','undo','','link')+'</div>':'')+
-   (groups.size?[...groups].map(([label,items],i)=>{
-    const ex=expanded.has(label);
-    return '<article class="card group-card" data-group="'+esc(label)+'"><button type="button" class="group-head between" data-a="group" data-id="'+esc(label)+'" aria-expanded="'+ex+'" aria-controls="stock-group-'+i+'"><strong class="serif">'+esc(label)+'</strong><span class="group-number">'+add(items,e=>e.count)+'<small> 个</small><span class="caret" aria-hidden="true">'+(ex?'▴':'▾')+'</span></span></button>'+
-    '<div id="stock-group-'+i+'" '+(ex?'':'hidden')+'>'+items.map(e=>'<div class="between stock-line"><div><strong>'+esc(mode==='type'?(e.flavor||'未分口味'):typeName(e))+'</strong><p class="small">'+esc(mode==='type'?e.shop:e.flavor?'已记口味':'未分口味')+'</p></div><span class="line-qty">'+e.count+' 个</span>'+b('−1','eat',e.key,'btn eat','aria-label="'+esc('吃掉一个 '+typeName(e)+' '+e.shop)+'"')+'</div>').join('')+'</div></article>';
-   }).join(''):empty('这里还没有库存。确认到货后才会计入。'));
+  content=renderStockGroups(shown,all);
  }else{
   const dates=choices(events,'date').reverse();
   content=dates.length?dates.map(date=>section(fmt(date),'<div class="card"><ul class="history">'+events.filter(e=>e.date===date).map(e=>'<li><div class="between"><strong>'+esc(e.kind)+'</strong><strong class="'+(e.delta>0?'positive':'')+'">'+(e.delta>0?'+':'−')+Math.abs(e.delta)+' 个</strong></div><p class="small">'+esc(typeName(e))+' · '+esc(e.shop)+(e.time?' · '+esc(e.time):'')+'</p></li>').join('')+'</ul></div>')).join(''):empty('暂时没有变动记录。');
@@ -311,7 +402,14 @@ const stepInfo=[
 function stage(){const o=demo();if(!o)return plan()?1:0;if(total(o)===pending(o))return 2;if(!state.events.some(e=>e.batch===o.id&&e.kind==='吃掉一个')&&!state.demoAte)return 3;return watchFinished?5:4;}
 const dockHTML=()=>Object.entries(route).map(([k,n])=>'<button type="button" data-a="nav" data-id="'+k+'" '+(page===k?'aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+icon[k]+'</svg><span>'+n+'</span></button>').join('');
 function render(){
- $('screen').innerHTML=page==='plan'?paintPlan():page==='order'?paintOrders():paintFridge();
+ const sc=$('screen'), wasPlan=sc.dataset.page==='plan', stackBefore=wasPlan?sc.querySelector('.plan-stack')?.scrollTop||0:0;
+ const lanes=wasPlan?[...sc.querySelectorAll('.arrival-lane')].map(l=>l.scrollLeft):[];
+ sc.dataset.page=page;
+ sc.innerHTML=page==='plan'?paintPlan():page==='order'?paintOrders():paintFridge();
+ if(page==='plan'&&wasPlan){
+  const stack=sc.querySelector('.plan-stack');if(stack)stack.scrollTop=stackBefore;
+  [...sc.querySelectorAll('.arrival-lane')].forEach((l,i)=>{l.scrollLeft=lanes[i]||0;arrivalButtons(l);});
+ }
  $('dock').innerHTML=dockHTML();
  const i=stage(), o=demo(), sampleQty=o?add(state.events.filter(e=>e.batch===o.id),e=>e.delta):0;
  $('guide').innerHTML=stepInfo.map(([title,note],j)=>'<li><button type="button" data-a="guide" data-id="'+j+'" class="'+(i===j?'current':'')+'" '+(i===j?'aria-current="step"':'')+'><span class="ordinal">'+(j<i?'✓':String(j+1).padStart(2,'0'))+'</span><span><strong>'+title+'</strong><small>'+note+'</small></span></button></li>').join('');
@@ -368,8 +466,8 @@ let rows=0;
 function flavorHTML(flavor='',qty=''){
  return '<div class="flavor-entry">'+field('口味','flavor',flavor,'text','required maxlength="32" placeholder="如番茄"')+field('数量','flavorQty',qty,'number','required min="1" max="999" step="1" inputmode="numeric"')+'<button type="button" class="icon-lite" data-local="remove-flavor" aria-label="移除口味">×</button></div>';
 }
-function rowHTML(type='',qty='',flavors=[]){
- return '<fieldset class="batch-row" data-row><legend class="visually-hidden">一组甜品</legend><div class="batch-main">'+combo('品类','kind-'+(++rows),type,'type')+'<div class="plain-qty" '+(flavors.length?'hidden':'')+'>'+field('数量','qty',qty,'number','min="1" max="999" step="1" inputmode="numeric" '+(flavors.length?'disabled':'required'))+'</div><button type="button" class="icon-lite" data-local="remove-row" aria-label="移除品类">×</button></div>'+
+function rowHTML(type='',qty='',flavors=[],product=''){
+ return '<fieldset class="batch-row" data-row><legend class="visually-hidden">一组甜品</legend><div class="product-field">'+field('商品名称','product',product,'text','maxlength="60" placeholder="留空则用甜品品类"')+'</div><div class="batch-main">'+combo('品类','kind-'+(++rows),type,'type')+'<div class="plain-qty" '+(flavors.length?'hidden':'')+'>'+field('数量','qty',qty,'number','min="1" max="999" step="1" inputmode="numeric" '+(flavors.length?'disabled':'required'))+'</div><button type="button" class="icon-lite" data-local="remove-row" aria-label="移除品类">×</button></div>'+
  '<div class="between">'+b(flavors.length?'取消拆口味':'拆口味','noop','','link','data-local="split"')+'<span class="small flavor-total" '+(flavors.length?'':'hidden')+'>合计 '+add(flavors,f=>f.qty)+' 个</span></div>'+
  '<div class="flavors" '+(flavors.length?'':'hidden')+'><div class="flavor-list">'+flavors.map(f=>flavorHTML(f.flavor,f.qty)).join('')+'</div><button type="button" class="link" data-local="add-flavor">＋ 加口味</button></div></fieldset>';
 }
@@ -385,7 +483,8 @@ function openBatch(p=null,guide=false){
  if(p&&state.batches.some(o=>o.plan===p.id)){go('order');return;}
  const html=(guide?'<p class="demo-tip">这批有碱水 3 个，另有贝果 2 个。可以调整下面的口味和数量。</p>':'')+
  combo('店家','shop',p?.shop||(guide?sampleShop:''))+field('预计到货日','eta',guide?future(10):'','date')+
- '<div id="batchRows">'+(guide?rowHTML('碱水',3)+rowHTML('贝果','',[{flavor:'番茄',qty:1},{flavor:'牛肉',qty:1}]):rowHTML(p?.type||''))+'</div><button type="button" data-local="add-row" class="btn pale add-row">＋ 加一行</button>'+
+ '<div id="batchRows">'+(guide?rowHTML('碱水',3,[],'海盐碱水结')+rowHTML('贝果','',[{flavor:'番茄',qty:1},{flavor:'牛肉',qty:1}],'酸种贝果'):rowHTML(p?.type||''))+'</div><button type="button" data-local="add-row" class="btn pale add-row">＋ 加一行</button>'+
+ '<details class="quiet-details form-more"><summary>平台与物流（可选）</summary><div class="more-fields">'+orderFields()+'</div></details>'+
  more('<div class="two">'+field('预计发货起','ship','','date')+field('预计发货止','end','','date')+'</div>'+field('实付（元）','paid','','number','min="0" step="0.01"')+notes(p?.note));
  openDialog('记待收',html,'保存待收',d=>{
   const shop=val(d,'shop'), eta=val(d,'eta'), ship=val(d,'ship'), end=val(d,'end'), paid=optionalMoney(d,'paid');
@@ -394,32 +493,51 @@ function openBatch(p=null,guide=false){
   const lines=[];
   for(const row of $('batchRows').querySelectorAll('[data-row]')){
    const type=name(row.querySelector('[role=combobox]').value);if(!type)throw Error('请填写每行的品类。');
-   if(row.querySelector('.flavors').hidden)lines.push({type,flavor:'',qty:qtyNum(row.querySelector('[name=qty]').value)});
+   const product=name(row.querySelector('[name=product]').value);
+   if(row.querySelector('.flavors').hidden)lines.push({type,product,flavor:'',qty:qtyNum(row.querySelector('[name=qty]').value)});
    else{
     const entries=[...row.querySelectorAll('.flavor-entry')];if(!entries.length)throw Error('请加至少一个口味，或取消拆分。');
-    for(const f of entries){const flavor=name(f.querySelector('[name=flavor]').value);if(!flavor)throw Error('请填写口味名称，或移除这一行。');lines.push({type,flavor,qty:qtyNum(f.querySelector('[name=flavorQty]').value)});}
+    for(const f of entries){const flavor=name(f.querySelector('[name=flavor]').value);if(!flavor)throw Error('请填写口味名称，或移除这一行。');lines.push({type,product,flavor,qty:qtyNum(f.querySelector('[name=flavorQty]').value)});}
    }
   }
   if(!lines.length)throw Error('请至少记一种甜品。');
   const grouped=new Map();
-  for(const l of lines){const type=remember('type',l.type), key=JSON.stringify([type,ident(l.flavor)]), old=grouped.get(key)||{type,flavor:l.flavor,qty:0};old.qty+=l.qty;grouped.set(key,old);}
-  const batch={id:nextId(),plan:p?.id||null,shop:remember('shop',shop),eta,ship,end,paid,note:val(d,'note'),lines:[...grouped.values()].map(l=>({...l,id:nextId(),got:0}))};
+  for(const l of lines){const type=remember('type',l.type), product=l.product||type, key=JSON.stringify([type,ident(product),ident(l.flavor)]), old=grouped.get(key)||{type,product,flavor:l.flavor,qty:0};old.qty+=l.qty;grouped.set(key,old);}
+  const batch={id:nextId(),plan:p?.id||null,shop:remember('shop',shop),eta,ship,end,paid,...getOrderMeta(d),note:val(d,'note'),lines:[...grouped.values()].map(l=>({...l,id:nextId(),got:0}))};
   state.batches.unshift(batch);
   if(!state.demoBatch&&(guide||(p&&p.id===state.demoPlan)||batch.shop===sampleShop))state.demoBatch=batch.id;
   orderView='pending';changed('已记待收，尚未入库');go('order');
  });
 }
+function orderFields(o={}){
+ const opts=channels.map(v=>'<option value="'+esc(v)+'" '+(v===o.platform?'selected':'')+'>'+esc(v||'未填写')+'</option>').join('');
+ return '<label>购买平台<select name="platform">'+opts+'</select></label>'+
+ field('订单号','orderRef',o.orderRef,'text','maxlength="60" autocomplete="off"')+
+ field('快递公司／平台','carrier',o.carrier,'text','maxlength="40" autocomplete="off" placeholder="如顺丰"')+
+ field('快递单号','tracking',o.tracking,'text','maxlength="60" autocomplete="off"');
+}
+function getOrderMeta(d){
+ const platform=val(d,'platform');if(!channels.includes(platform))throw Error('请选择购买平台。');
+ return {platform,orderRef:orderID(d.get('orderRef')),carrier:val(d,'carrier'),tracking:orderID(d.get('tracking'))};
+}
 function adjustDate(o){
- openDialog('修改日期',field('预计到货日','eta',o.eta,'date')+more('<div class="two">'+field('预计发货起','ship',o.ship,'date')+field('预计发货止','end',o.end,'date')+'</div>'),'保存日期',d=>{
+ openDialog('编辑订单信息',field('预计到货日','eta',o.eta,'date')+
+ orderFields(o)+more('<div class="two">'+field('预计发货起','ship',o.ship,'date')+field('预计发货止','end',o.end,'date')+'</div>'),'保存订单信息',d=>{
   const eta=val(d,'eta'), ship=val(d,'ship'), end=val(d,'end');if(end&&(!ship||end<ship))throw Error('请检查预计发货日期。');
-  Object.assign(o,{eta,ship,end});changed('日期已更新，库存没有变化');
+  Object.assign(o,{eta,ship,end},getOrderMeta(d));changed('订单信息已更新，库存没有变化');
  });
 }
 function details(o){
- openDialog('这批的明细','<p class="byline">'+esc(o.shop)+(o.paid!=null?' · 实付 '+money(o.paid):'')+'</p><ul class="history">'+o.lines.map(l=>'<li class="between"><strong>'+esc(typeName(l))+'</strong><span class="small">已收 '+l.got+' / '+l.qty+' 个</span></li>').join('')+'</ul>'+(o.note?'<p class="small">'+esc(o.note)+'</p>':''),'完成',()=>{});
+ const items=[['商家',o.shop],['购买平台',o.platform],['订单号',o.orderRef],['快递公司／平台',o.carrier],['快递单号',o.tracking],['预计到货',o.eta?fmt(o.eta):''],['实付',o.paid!=null?money(o.paid):'']];
+ openDialog('这批的明细','<dl class="order-detail-meta">'+items.filter(([,v])=>v).map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>'+
+ '<ul class="history order-detail-lines">'+o.lines.map(l=>'<li><div class="between"><strong>'+esc(typeName(l))+'</strong><span class="small">已收 '+l.got+' / '+l.qty+' 个</span></div><p class="small">品类：'+esc(l.type)+'</p></li>').join('')+'</ul>'+(o.note?'<p class="small">'+esc(o.note)+'</p>':''),'完成',()=>{});
 }
-function record({shop,type,flavor},delta,kind,batch=null,date=iso()){
- const time=new Date().toTimeString().slice(0,5), entry={id:nextId(),shop,type,flavor,delta,kind,batch,date,time};
+function lineSource(item){
+ const o=get(state.batches,item.batch), line=o&&get(o.lines,item.lineId);
+ return {o,line,product:productName(line||item),type:line?.type||item.type,flavor:line?.flavor??item.flavor};
+}
+function record({shop,type,product,flavor,lineId},delta,kind,batch=null,date=iso()){
+ const time=new Date().toTimeString().slice(0,5), entry={id:nextId(),shop,type,product:product||type,flavor,delta,kind,batch,lineId:lineId||null,date,time};
  state.events.push(entry);return entry;
 }
 function openReceive(o,guide=false){
@@ -431,15 +549,15 @@ function openReceive(o,guide=false){
  '<div class="receive-lines">'+ls.map(l=>'<div class="between receive-line"><div><strong>'+esc(typeName(l))+'</strong><p class="small">原待收 '+rest(l)+' 个</p></div>'+field('实收','got-'+l.id,adapt&&l.type==='碱水'?rest(l)-1:rest(l),'number','min="0" max="'+rest(l)+'" required step="1" inputmode="numeric"')+'</div>').join('')+'</div>','确认入库',d=>{
   const entries=ls.map(l=>{const raw=d.get('got-'+l.id), count=Number(raw);if(raw===''||!Number.isInteger(count)||count<0||count>rest(l))throw Error('实收不能超过原待收数量。');return [l,count];});
   const received=add(entries,([l,n])=>n), date=val(d,'arrived');if(!received)throw Error('至少登记一件实收。');if(!date||date>iso())throw Error('请检查实际到货日。');
-  for(const [l,n] of entries)if(n){l.got+=n;record({shop:o.shop,type:l.type,flavor:l.flavor},n,'到货入库',o.id,date);}
+  for(const [l,n] of entries)if(n){l.got+=n;record({shop:o.shop,type:l.type,product:productName(l),flavor:l.flavor,lineId:l.id},n,'到货入库',o.id,date);}
   changed('已入库 '+received+' 个'+(pending(o)?'，还待收 '+pending(o)+' 个':'，这批已收齐'));
  });
 }
 function eat(key){
  if(eventQty(key)<=0)return;
- const current=state.events.filter(e=>sku(e)===key), batches=[...new Set(current.map(e=>e.batch??null))];
- const source=batches.find(id=>add(current.filter(e=>(e.batch??null)===id),e=>e.delta)>0)??null;
- const item=current.find(e=>(e.batch??null)===source)||current[0];
+ const available=sourceEntries(key).find(x=>x.qty>0);
+ if(!available)return;
+ const item=available.item, source=item.batch??null;
  const e=record(item,-1,'吃掉一个',source);
  if(source===state.demoBatch)state.demoAte=true;
  state.undo=e.id;changed('库存减 1，当前剩 '+eventQty(key)+' 个');
@@ -478,8 +596,8 @@ function guide(i=stage()){
  else if(i===1){if(o){go('order');return;}go('plan');openBatch(p,true);}
  else if(i===2){go('order');if(o&&pending(o))openReceive(o,true);}
  else if(i===3){
-  mode='type';shopFilter='';typeFilter='';expanded.add('贝果');go('fridge','stock');
-  lookAt('[data-group="贝果"] [data-a="eat"]');
+  mode='type';shopFilter='';typeFilter='';expanded=new Set(['贝果']);go('fridge','stock');
+  lookAt('#stock-selected [data-a="eat"]');
  }
  else if(i===4){go('fridge','stock');lookAt('#tab-history');}
  else go('fridge','history');
@@ -519,7 +637,9 @@ document.addEventListener('click',e=>{
  else if(act==='batch-details'&&o)details(o);
  else if(act==='settings')openSettings();
  else if(act==='sub')toggleView(id,true);
- else if(act==='group'){if(expanded.has(id))expanded.delete(id);else expanded.add(id);render();[...$('screen').querySelectorAll('[data-a=group]')].find(x=>x.dataset.id===id)?.focus({preventScroll:true});}
+ else if(act==='group'){const was=expanded.has(id);expanded.clear();if(!was)expanded.add(id);render();[...$('screen').querySelectorAll('[data-a=group]')].find(x=>x.dataset.id===id)?.focus({preventScroll:true});if(!was){const detail=$('stock-selected'), sc=$('screen');if(detail){const gap=detail.getBoundingClientRect().top-sc.getBoundingClientRect().bottom;if(gap>-45)sc.scrollTop+=gap+70;}}}
+ else if(act==='stock-order')stockOrderDetail(id);
+ else if(act==='arrival-scroll')moveArrival(ctl,id==='next'?1:-1);
  else if(act==='eat')eat(id);
  else if(act==='undo')undo();
  else if(act==='guide')guide(Number(id));
@@ -560,6 +680,16 @@ $('modal').addEventListener('keydown',e=>{
 $('next').onclick=$('mobile-next').onclick=()=>guide();
 $('reset').onclick=()=>openDialog('重置这个示例？','<p>只重置当前示例，不会改动「我的记录」。</p>','确认重置',()=>{state=session==='sample'?seeded():make();mode='type';shopFilter='';typeFilter='';archiveOpen=false;watchFinished=false;expanded.clear();orderView='pending';changed('演示已重置');go('plan','stock');});
 $('screen').addEventListener('keydown',e=>{if(page==='fridge'&&e.target.matches('[role=tab]')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();toggleView(e.key==='ArrowRight'?'history':'stock',true);}});
+function arrivalButtons(lane){
+ const tools=lane.closest('.arrival-node').querySelector('.arrival-controls');if(!tools)return;
+ tools.querySelector('[data-id=prev]').disabled=lane.scrollLeft<=2;
+ tools.querySelector('[data-id=next]').disabled=lane.scrollLeft>=lane.scrollWidth-lane.clientWidth-2;
+}
+function moveArrival(ctl,dir){
+ const lane=ctl.closest('.arrival-node').querySelector('.arrival-lane');
+ lane.scrollBy({left:dir*(lane.clientWidth+5),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+$('screen').addEventListener('scroll',e=>{if(e.target.matches?.('.arrival-lane'))arrivalButtons(e.target);},{passive:true,capture:true});
 let swipe=null;
 $('screen').addEventListener('pointerdown',e=>{if(page==='fridge'&&e.pointerType!=='mouse'&&!e.target.closest('button,select,a,input')&&e.clientX>18&&e.clientX<innerWidth-18)swipe={x:e.clientX,y:e.clientY,id:e.pointerId};});
 $('screen').addEventListener('pointercancel',()=>{swipe=null;});
@@ -574,17 +704,39 @@ const caps={
 };
 function seeded(){
  const s=make(), receivedDate=iso();
+ const shops=['又见山海','麦屿','小满烘焙','日光研究所','白露甜点','小岛面包','山茶工作室','面包公园'];
+ const types=['贝果','碱水','司康','可颂','吐司','饼干','蛋糕'];
+ const openTime=(offset,t)=>future(offset)+'T'+t;
+ const opensLater=(t)=>new Date(openTime(0,t))>Date.now()?openTime(0,t):openTime(1,t);
+ s.vocab={shop:shops,type:types};
  s.plans=[
-  {id:'later',shop:sampleShop,type:'司康',opens:future(1)+'T20:00',remind:false},
-  {id:'first',shop:sampleShop,type:'贝果',opens:future(-2)+'T20:00',remind:false}
+  {id:'later',shop:shops[0],type:'手作司康拼盒',opens:opensLater('20:00'),remind:false},
+  {id:'summer',shop:shops[1],type:'海盐碱水专场',opens:openTime(1,'21:00'),remind:false},
+  {id:'sun',shop:shops[2],type:'酸种贝果组合',opens:openTime(2,'12:30'),remind:false},
+  {id:'isle',shop:shops[5],type:'黄油可颂周末团',opens:openTime(3,'19:00'),remind:false},
+  {id:'tea',shop:shops[6],type:'伯爵红茶饼干',opens:openTime(4,'18:30'),remind:false},
+  {id:'first',shop:shops[0],type:'贝果',opens:openTime(-2,'20:00'),remind:false}
  ];
+ for(const [i,p] of s.plans.entries())if(i<5){p.legacyTitle=p.type;p.type=['司康','碱水','贝果','可颂','饼干'][i];}
  const lines=[
-  {id:'soft',type:'碱水',flavor:'',qty:3,got:2},
-  {id:'tomato',type:'贝果',flavor:'番茄',qty:1,got:1},
-  {id:'beef',type:'贝果',flavor:'牛肉',qty:1,got:1}
+  {id:'soft',product:'海盐碱水结',type:'碱水',flavor:'',qty:3,got:2},
+  {id:'tomato',product:'酸种贝果',type:'贝果',flavor:'番茄',qty:1,got:1},
+  {id:'beef',product:'酸种贝果',type:'贝果',flavor:'牛肉',qty:1,got:1}
  ];
- s.batches=[{id:'batch',plan:'first',shop:sampleShop,eta:future(2),ship:'',end:'',paid:null,note:'',lines}];
- s.events=lines.map((l,i)=>({id:'sample-event-'+i,shop:sampleShop,type:l.type,flavor:l.flavor,delta:l.got,kind:'到货入库',batch:'batch',date:receivedDate,time:'11:20'}));
+ const data=[
+  [1,0,'司康','海盐焦糖司康',2,0],[2,0,'贝果','芝麻贝果',3,0],[3,0,'吐司','牛乳吐司',1,0],
+  [4,0,'蛋糕','柚香磅蛋糕',1,0],[5,0,'可颂','黄油可颂',2,0],[6,0,'饼干','伯爵饼干',4,0],
+  [7,1,'贝果','黑麦贝果',3,0],[0,1,'司康','蔓越莓司康',2,0],[2,1,'可颂','原味可颂',3,0],
+  [5,3,'吐司','全麦吐司',1,0],[1,4,'碱水','碱水棒',2,0],
+  [7,-1,'吐司','红豆吐司',1,0],[4,-2,'可颂','杏仁可颂',2,2],[1,-2,'司康','蓝莓司康',2,2],
+  [6,-3,'饼干','海盐曲奇',3,3],[2,-3,'吐司','燕麦吐司',2,2],[3,-4,'蛋糕','香草磅蛋糕',1,1]
+ ];
+ function seedBatch(id,shop,offset,i,lines,linked=null){
+  return {id,plan:linked,shop,eta:future(offset),ship:'',end:'',paid:null,note:'',platform:channels[1+i%5],orderRef:'DEMO-O'+String(i+1).padStart(3,'0'),
+   carrier:['顺丰','中通','京东物流','圆通'][i%4],tracking:'DEMO-P'+String(i+1).padStart(3,'0'),lines};
+ }
+ s.batches=[seedBatch('batch',shops[0],2,24,lines,'first'),...data.map(([shop,d,type,product,qty,got],i)=>seedBatch('sample-'+i,shops[shop],d,i,[{id:'line-'+i,product,type,flavor:'',qty,got}]))];
+ s.events=s.batches.flatMap(o=>o.lines.filter(l=>l.got>0).map(l=>({id:'sample-event-'+l.id,shop:o.shop,type:l.type,product:l.product,flavor:l.flavor,delta:l.got,kind:'到货入库',batch:o.id,lineId:l.id,date:o.id==='batch'?receivedDate:o.eta,time:'11:20'})));
  s.demoPlan='first';s.demoBatch='batch';return s;
 }
 function snapshot(){
@@ -612,7 +764,7 @@ function enter(nextSession,tab='plan',start=false){
  $('overview').hidden=true;$('workbench').hidden=false;
  $('workspace-label').textContent=session==='personal'?'我的记录':'示例体验';
  $('workbench-title').textContent=session==='personal'?'我的甜品记录':session==='sample'?'从这里开始试':'跟一批甜品走';
- $('workbench-note').textContent=session==='personal'?'保留这个浏览器里的既有记录，与示例互不影响。':session==='sample'?'示例从一批部分到货的甜品开始。补收、扣减和变动记录在三栏同步。':'从开团预告开始，记下买到的 5 个甜品，先收一部分，再试试在冰箱里吃掉一个。';
+ $('workbench-note').textContent=session==='personal'?'保留这个浏览器里的既有记录，与示例互不影响。':session==='sample'?'预填了多场开团、订单和库存。点计划里的到货小卡，可直接定位对应订单。':'从开团预告开始，记下买到的 5 个甜品，先收一部分，再试试在冰箱里吃掉一个。';
  document.querySelector('.walk').hidden=session==='personal';$('reset').hidden=session==='personal';$('guide').hidden=session==='personal';$('facts').hidden=session==='personal';$('next').hidden=session==='personal';$('mobile-next').hidden=session==='personal';
  go(tab,'stock');window.scrollTo(0,0);$('workbench-title').focus({preventScroll:true});
  if(start)guide();
