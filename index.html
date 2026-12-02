@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="demo-revision" content="stacked-drop-cards-v5">
+<meta name="demo-revision" content="gesture-only-cards-v6">
 <title>手作甜品 · 产品动线原型</title>
 <style>
 :root{--paper:#fff;--bg:#f5f5f6;--ink:#24272d;--muted:#60656e;--rule:#e9e9ec;--soft:#f2f2f4;--tint:#24658f;--shadow:0 8px 26px rgba(40,45,60,.07);font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--bg)}
@@ -145,7 +145,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:i
 .drop-remind{border:1px solid var(--wash-border);background:#ffffff97;color:var(--wash-ink);font-weight:730;border-radius:999px;padding:6px 9px;min-height:36px;white-space:nowrap;font-size:11px}
 .drop-remind[aria-pressed=true]{background:#fff}.drop-card h3{font-size:18px;margin:2px 0 0}.drop-card .link{font-size:12px;color:var(--wash-ink);padding:7px 0}.drop-card .card-links{margin:3px 0 0}
 .arrival-list{display:grid;gap:13px}.arrival-node{min-width:0}.arrival-head{align-items:center;min-height:28px;margin-bottom:5px}.arrival-head strong{font-size:14px}.arrival-date,.arrival-count{font-size:10px;color:var(--muted);white-space:nowrap}.arrival-count{margin-left:7px;border-left:1px solid #dddfe4;padding-left:7px}
-.arrival-controls{display:flex;gap:4px}.arrival-nav{font-size:17px;line-height:1;background:#f0f1f4;border:1px solid #e9eaec;border-radius:999px;width:26px;height:26px;padding:0;color:#3b566e}
+
 .arrival-lane{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 15px)/4);gap:5px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#cbd4df transparent;padding-bottom:3px;overscroll-behavior-x:contain}
 .arrival-card{min-width:0;display:grid;align-content:start;gap:1px;text-align:left;padding:7px 5px 5px;border-radius:10px;min-height:72px;scroll-snap-align:start}
 .arrival-card:focus-visible{outline-offset:-2px}.arrival-shop,.arrival-kind,.stock-tile-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
@@ -159,7 +159,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:i
 .stock-selected{padding:0;overflow:hidden}.stock-selected .section-title{padding:8px 11px;margin:0;font-size:13px}.stock-selected .stock-ref{font-size:11px;padding:3px 0;text-align:left}
 .body{touch-action:auto}.body:has(#fridge-content){touch-action:pan-y}
 .board-phone .drop-card{border-radius:10px;padding:7px 7px 4px}.board-phone .drop-card h3{font-size:13px}.board-phone .drop-time time{font-size:20px}.board-phone .drop-day,.board-phone .drop-eyebrow,.board-phone .drop-eyebrow span:last-child{font-size:8px}.board-phone .drop-remind{font-size:8px;min-height:24px;padding:3px 6px}.board-phone .drop-card .link{font-size:8px;padding:3px 0}
-.board-phone .arrival-list{gap:4px}.board-phone .arrival-head{min-height:20px;margin-bottom:3px}.board-phone .arrival-head strong{font-size:10px}.board-phone .arrival-date,.board-phone .arrival-count{font-size:8px}.board-phone .arrival-card{border-radius:7px;padding:4px 3px;min-height:51px}.board-phone .arrival-shop,.board-phone .arrival-kind{font-size:7px}.board-phone .arrival-card strong{font-size:12px}.board-phone .arrival-card strong small{font-size:7px}.board-phone .arrival-nav{width:18px;height:18px;font-size:12px}
+.board-phone .arrival-list{gap:4px}.board-phone .arrival-head{min-height:20px;margin-bottom:3px}.board-phone .arrival-head strong{font-size:10px}.board-phone .arrival-date,.board-phone .arrival-count{font-size:8px}.board-phone .arrival-card{border-radius:7px;padding:4px 3px;min-height:51px}.board-phone .arrival-shop,.board-phone .arrival-kind{font-size:7px}.board-phone .arrival-card strong{font-size:12px}.board-phone .arrival-card strong small{font-size:7px}
 .board-phone .order-products,.board-phone .order-codes,.board-phone .order-kicker{font-size:8px}.board-phone .order-products li small,.board-phone .order-more-products{font-size:7px}
 .board-phone .stock-grid{gap:4px}.board-phone .stock-tile{padding:5px;border-radius:8px;gap:2px}.board-phone .stock-tile-name{font-size:10px}.board-phone .stock-tile-qty{font-size:16px}.board-phone .stock-tile-qty small,.board-phone .stock-tile-sub{font-size:8px}.board-phone .stock-selected .section-title{padding:6px 8px;margin:0}
 .plan-deck{--peek-step:8px;--deck-radius:16px;margin:0 0 1px;position:relative;border-radius:var(--deck-radius)}
@@ -178,14 +178,14 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:i
 .deck-enter-prev{animation:deck-prev .23s cubic-bezier(.21,.69,.35,1) both}
 @keyframes deck-next{from{opacity:.58;transform:translateY(12px)}to{opacity:1;transform:translateY(var(--deck-drag,0px))}}
 @keyframes deck-prev{from{opacity:.58;transform:translateY(-12px)}to{opacity:1;transform:translateY(var(--deck-drag,0px))}}
-.deck-tools{display:flex;align-items:center;gap:4px}
-.deck-tools .pills-note{margin-right:2px}
-.deck-nav{width:30px;height:30px;border:1px solid #e6e8ec;border-radius:999px;background:#f3f4f6;color:#355a79;font-size:15px;font-weight:650;padding:0;line-height:1}
-.deck-nav:not(:disabled):hover{background:#e5eef8}
+
+
+
+
 .board-phone .plan-deck{--peek-step:5px;--deck-radius:10px}
 .board-phone .deck-face .drop-card{min-height:0}
-.board-phone .deck-nav{width:19px;height:19px;font-size:10px}
-.board-phone .deck-tools .pills-note{font-size:8px}
+
+
 @media(prefers-reduced-motion:reduce){.deck-face{animation:none}}
 .arrival-tier{border-top:1px solid var(--rule);padding-top:9px;min-width:0}
 .arrival-tier>header,.arrival-tier>summary{display:flex;align-items:center;gap:8px;font-size:13px;min-height:24px;margin-bottom:3px}
@@ -319,10 +319,9 @@ function groupArrivals(arrivals){
   const dates=sections[key];if(!dates.has(date))dates.set(date,[]);dates.get(date).push(o);
  }
  function dateNode(date,orders,gi){
-  const title=dateTitle(date), count=orders.length, controls=count>4?
-   '<div class="arrival-controls">'+b('‹','arrival-scroll','prev','arrival-nav','aria-label="上一组 '+esc(title)+'到货" disabled')+b('›','arrival-scroll','next','arrival-nav','aria-label="下一组 '+esc(title)+'到货"')+'</div>':'';
-  return '<div class="arrival-node" data-arrival-date="'+esc(date)+'"><header class="between arrival-head"><div><strong>'+title+'</strong>'+(['今天','明天'].includes(title)?'<span class="arrival-date"> '+fmt(date)+'</span>':date&&date<today?'<span class="arrival-date"> 已过预计日</span>':'')+'<span class="arrival-count">'+count+' 批</span></div>'+controls+'</header>'+
-   '<div class="arrival-lane" role="group" aria-label="'+esc(title)+'的到货订单">'+orders.map((o,i)=>{
+  const title=dateTitle(date), count=orders.length;
+  return '<div class="arrival-node" data-arrival-date="'+esc(date)+'"><header class="between arrival-head"><div><strong>'+title+'</strong>'+(['今天','明天'].includes(title)?'<span class="arrival-date"> '+fmt(date)+'</span>':date&&date<today?'<span class="arrival-date"> 已过预计日</span>':'')+'<span class="arrival-count">'+count+' 批</span></div></header>'+
+   '<div class="arrival-lane" role="group" '+(count>4?'tabindex="0" ':'')+'aria-label="'+esc(title)+'的到货订单">'+orders.map((o,i)=>{
     const n=pending(o), first=o.lines.find(l=>rest(l)>0);
     const type=first?.type||'甜品', kinds=new Set(o.lines.filter(l=>rest(l)>0).map(l=>l.type)).size;
     return '<button type="button" class="arrival-card '+hueAt(i,gi)+'" data-a="forecast-order" data-id="'+esc(o.id)+'" aria-label="'+esc('查看 '+o.shop+' '+n+' 个待收')+'"><span class="arrival-shop">'+esc(o.shop)+'</span><span class="arrival-kind">'+esc(type)+(kinds>1?' 等':'')+'</span><strong>'+n+'<small> 个</small></strong></button>';
@@ -357,20 +356,13 @@ function deckMarkup(soon,animate=0){
  '<div class="deck-stage" data-depth="'+neighbors.length+'">'+back+
  '<div class="deck-face '+(animate>0?'deck-enter-next':animate<0?'deck-enter-prev':'')+'">'+planCard(soon[i],'future',i,n)+'</div></div></div>';
 }
-function deckControls(soon){
- const n=soon.length, i=Math.max(0,soon.findIndex(p=>p.id===deckActive));
- if(n<2)return n?'<span class="pills-note">1 场</span>':'';
- return '<div class="deck-tools"><span class="pills-note">上下滑换卡</span>'+b('↑','deck-turn','prev','deck-nav','aria-label="上一张开团卡" '+(!i?'disabled':''))+
-  b('↓','deck-turn','next','deck-nav','aria-label="下一张开团卡" '+(i===n-1?'disabled':''))+'</div>';
-}
 function deckTurn(dir,focus=''){
  const soon=upcomingPlans(), deck=$('screen').querySelector('.plan-deck');if(!deck||soon.length<2)return false;
  const i=Math.max(0,soon.findIndex(p=>p.id===deckActive)), j=i+dir;
  if(j<0||j>=soon.length)return false;
  deckActive=soon[j].id;
  const area=deck.closest('.section');deck.outerHTML=deckMarkup(soon,dir);
- const nav=area.querySelector('.deck-tools');if(nav)nav.outerHTML=deckControls(soon);
- if(focus){const item=focus==='region'?null:area.querySelector('.deck-nav[data-id="'+focus+'"]:not([disabled])');(item||area.querySelector('.plan-deck'))?.focus({preventScroll:true});}
+ if(focus)area.querySelector('.plan-deck')?.focus({preventScroll:true});
  announce('第 '+(j+1)+' 张，共 '+soon.length+' 张：'+(soon[j].legacyTitle||soon[j].type)+'，'+fmt(soon[j].opens));
  return true;
 }
@@ -382,7 +374,7 @@ function paintPlan(){
  const arrivals=state.batches.filter(pending).sort((a,b)=>rank(a)-rank(b)||(a.eta||'9999').localeCompare(b.eta||'9999'));
  const upcoming=deckMarkup(soon);
  return head('接下来','',b('＋ 记开团','plan-new','','pill'))+
- section('即将开团',upcoming,deckControls(soon))+
+ section('即将开团',upcoming)+
  section('预计到货',groupArrivals(arrivals),arrivals.length?'<span class="pills-note">'+arrivals.length+' 批待收</span>':'')+
  (recent.length?section('已开团 · 24 小时内',recent.map(p=>planCard(p,'recent')).join('')):'')+
  (unknown.length?section('开团时间待公布',unknown.map(p=>planCard(p,'unknown')).join('')):'')+
@@ -491,7 +483,7 @@ function render(){
  sc.dataset.page=page;
  sc.innerHTML=page==='plan'?paintPlan():page==='order'?paintOrders():paintFridge();
  if(page==='plan'&&wasPlan){
-  [...sc.querySelectorAll('.arrival-lane')].forEach((l,i)=>{l.scrollLeft=lanes[i]||0;arrivalButtons(l);});
+  [...sc.querySelectorAll('.arrival-lane')].forEach((l,i)=>{l.scrollLeft=lanes[i]||0;});
  }
  $('dock').innerHTML=dockHTML();
  const i=stage(), o=demo(), sampleQty=o?add(state.events.filter(e=>e.batch===o.id),e=>e.delta):0;
@@ -722,8 +714,6 @@ document.addEventListener('click',e=>{
  else if(act==='sub')toggleView(id,true);
  else if(act==='group'){const was=expanded.has(id);expanded.clear();if(!was)expanded.add(id);render();[...$('screen').querySelectorAll('[data-a=group]')].find(x=>x.dataset.id===id)?.focus({preventScroll:true});if(!was){const detail=$('stock-selected'), sc=$('screen');if(detail){const gap=detail.getBoundingClientRect().top-sc.getBoundingClientRect().bottom;if(gap>-45)sc.scrollTop+=gap+70;}}}
  else if(act==='stock-order')stockOrderDetail(id);
- else if(act==='deck-turn')deckTurn(id==='next'?1:-1,id);
- else if(act==='arrival-scroll')moveArrival(ctl,id==='next'?1:-1);
  else if(act==='eat')eat(id);
  else if(act==='undo')undo();
  else if(act==='guide')guide(Number(id));
@@ -764,16 +754,6 @@ $('modal').addEventListener('keydown',e=>{
 $('next').onclick=$('mobile-next').onclick=()=>guide();
 $('reset').onclick=()=>openDialog('重置这个示例？','<p>只重置当前示例，不会改动「我的记录」。</p>','确认重置',()=>{state=session==='sample'?seeded():make();mode='type';shopFilter='';typeFilter='';archiveOpen=false;watchFinished=false;expanded.clear();orderView='pending';changed('演示已重置');go('plan','stock');});
 $('screen').addEventListener('keydown',e=>{if(page==='fridge'&&e.target.matches('[role=tab]')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();toggleView(e.key==='ArrowRight'?'history':'stock',true);}});
-function arrivalButtons(lane){
- const tools=lane.closest('.arrival-node').querySelector('.arrival-controls');if(!tools)return;
- tools.querySelector('[data-id=prev]').disabled=lane.scrollLeft<=2;
- tools.querySelector('[data-id=next]').disabled=lane.scrollLeft>=lane.scrollWidth-lane.clientWidth-2;
-}
-function moveArrival(ctl,dir){
- const lane=ctl.closest('.arrival-node').querySelector('.arrival-lane');
- lane.scrollBy({left:dir*(lane.clientWidth+5),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-}
-$('screen').addEventListener('scroll',e=>{if(e.target.matches?.('.arrival-lane'))arrivalButtons(e.target);},{passive:true,capture:true});
 const phoneScreen=$('screen');
 let deckDrag=null;
 phoneScreen.addEventListener('pointerdown',e=>{
@@ -803,6 +783,10 @@ phoneScreen.addEventListener('pointerup',e=>finishDeckGesture(e,true));
 phoneScreen.addEventListener('pointercancel',e=>finishDeckGesture(e,false));
 phoneScreen.addEventListener('lostpointercapture',e=>{if(e.target===deckDrag?.deck)finishDeckGesture(e,false)});
 phoneScreen.addEventListener('keydown',e=>{
+ if(e.target.matches('.arrival-lane[tabindex]')&&['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();const lane=e.target, step=lane.firstElementChild.getBoundingClientRect().width+5;
+  lane.scrollBy({left:(e.key==='ArrowRight'?1:-1)*step,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return;
+ }
  if(!e.target.matches('.plan-deck')||!['ArrowUp','ArrowDown'].includes(e.key))return;
  e.preventDefault();deckTurn(e.key==='ArrowDown'?1:-1,'region');
 });
