@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="demo-revision" content="calendar-opening-cards-v7">
+<meta name="demo-revision" content="arrival-order-details-v8">
 <title>手作甜品 · 产品动线原型</title>
 <style>
 :root{--paper:#fff;--bg:#f5f5f6;--ink:#24272d;--muted:#60656e;--rule:#e9e9ec;--soft:#f2f2f4;--tint:#24658f;--shadow:0 8px 26px rgba(40,45,60,.07);font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--bg)}
@@ -220,6 +220,28 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:i
 .board-phone .deck-face .drop-card{padding:8px;min-height:0}.board-phone .drop-top{margin-bottom:5px}.board-phone .drop-date{font-size:9px}.board-phone .drop-time-main{font-size:25px}.board-phone .drop-index{font-size:7px}
 .board-phone .drop-source{gap:4px}.board-phone .drop-shop{font-size:9px}.board-phone .drop-platform{font-size:7px;padding:1px 3px}.board-phone .platform-mark{width:9px;height:9px;font-size:6px}
 .board-phone .drop-content{gap:5px;margin-top:5px}.board-phone .drop-content>span{font-size:8px}.board-phone .drop-card .drop-product{font-size:13px}.board-phone .drop-footer{margin-top:5px;min-height:22px}.board-phone .drop-action{font-size:8px;padding-inline:5px;min-height:23px}
+.arrival-card{gap:4px;min-height:77px;padding:7px 5px 6px}.arrival-shop{font-size:11px;font-weight:760}.arrival-card strong{margin-top:0;font-size:19px;letter-spacing:-.05em}
+.parcel-mark{display:inline-block;justify-self:start;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:4px;padding:1px 4px;background:var(--carrier-bg,#fff9);color:var(--carrier-fg,#526174);font-size:8px;line-height:1.45;font-weight:820;letter-spacing:.04em}
+.parcel-sf{--carrier-bg:#333744;--carrier-fg:#fff}.parcel-zto,.parcel-sto{--carrier-bg:#e4efff;--carrier-fg:#1c5ca0}.parcel-jd,.parcel-jt{--carrier-bg:#fae6e7;--carrier-fg:#9e2d3c}
+.parcel-yto{--carrier-bg:#efe4f8;--carrier-fg:#62418a}.parcel-yd{--carrier-bg:#f8edd8;--carrier-fg:#784c19}.parcel-ems,.parcel-db{--carrier-bg:#e4f1e8;--carrier-fg:#316344}.parcel-unknown{font-weight:550;color:var(--muted)}
+.board-phone .arrival-card{min-height:52px;gap:2px}.board-phone .arrival-card strong{font-size:13px}.board-phone .parcel-mark{font-size:6px;padding:0 2px}
+.order-detail-page .detail-back{padding-top:1px;font-size:13px}.detail-header{padding:8px 0 11px;border-bottom:1px solid var(--rule)}
+.detail-header p,.detail-header span{font-size:12px;color:var(--muted)}.detail-header h2{font-size:33px;margin:3px 0 4px;overflow-wrap:anywhere}.detail-header h2:focus{outline:none}
+.detail-commands{justify-content:flex-end;flex-wrap:wrap;margin-top:10px}.order-detail-page .order-detail-lines li{overflow-wrap:anywhere}.order-detail-page .order-detail-meta{margin-bottom:10px}
+/* Close-tone gradients and a shallow edge highlight, shared by the cards. */
+.tone-0{--wash:#f0f5fb;--tint-end:#e8f0fa;--wash-border:#dce7f3}
+.tone-1{--wash:#f2f6ef;--tint-end:#eaf1e7;--wash-border:#e0e9db}
+.tone-2{--wash:#fbf4ec;--tint-end:#f8ede3;--wash-border:#eee1d5}
+.tone-3{--wash:#f6f2fa;--tint-end:#eee8f7;--wash-border:#e9e1f0}
+.tone-4{--wash:#fbf2f5;--tint-end:#f7eaf0;--wash-border:#eedfe6}
+.tone-5{--wash:#eff7f7;--tint-end:#e6f1f1;--wash-border:#dceaea}
+.drop-card,.arrival-card,.stock-tile,.deck-layer{
+ background:linear-gradient(148deg,var(--wash,#f7f8fa),var(--tint-end,#f1f3f6));
+ box-shadow:inset 0 1px 0 #ffffffa8,0 1px 2px #25344807;
+}
+.deck-face .drop-card{box-shadow:inset 0 1px 0 #fff9,0 3px 9px #24354c10}
+.drop-buy{background:linear-gradient(145deg,#416b89,#345c7a);color:#fff}
+.stock-tile[aria-expanded=true]{box-shadow:inset 0 0 0 1px var(--wash-ink)}
 </style>
 </head>
 <body>
@@ -313,7 +335,7 @@ function remember(key,str){
 function persist(){if(session==='sample')sampleState=state;else if(session==='flow'){flowState=state;boardStartLabel();}else personalState=state;try{localStorage.setItem(session==='sample'?sampleKey:session==='flow'?flowKey:k2,JSON.stringify(state))}catch{}}
 function announce(str){$('announce').textContent=str;}
 function changed(str){persist(); render(); if(str)announce(str);}
-function go(to,sub){page=to;if(sub)view=sub;$('screen').scrollTop=0;render();}
+function go(to,sub){orderDetailId='';orderDetailReturn=null;page=to;if(sub)view=sub;$('screen').scrollTop=0;render();}
 function lookAt(sel){const e=$('screen').querySelector(sel);if(e){e.classList.add('demo-focus');e.focus({preventScroll:true});e.scrollIntoView({block:'nearest'});}}
 const head=(title,sub,action='')=>'<header class="head"><h2>'+title+'</h2>'+action+'</header>'+(sub?'<p class="subtitle">'+sub+'</p>':'');
 const section=(title,body,action='')=>'<section class="section"><header class="between section-top"><h3 class="section-title">'+title+'</h3>'+action+'</header>'+body+'</section>';
@@ -354,6 +376,15 @@ function planCard(p,when,i=0,n=1){
  return '<article class="plan-compact" data-plan="'+esc(p.id)+'"><div>'+source+product+'</div><span class="small">'+time+'</span>'+
  '<div class="row card-links">'+buy+edit+link+'</div></article>';
 }
+const deliveryMarks=[
+ [/顺丰/i,'SF','sf'],[/中通/i,'ZTO','zto'],[/京东/i,'JD','jd'],[/圆通/i,'YTO','yto'],
+ [/韵达/i,'YD','yd'],[/申通/i,'STO','sto'],[/邮政|EMS/i,'EMS','ems'],[/极兔|J&T/i,'J&T','jt'],[/德邦/i,'DB','db']
+];
+function deliveryMark(carrier){
+ if(!carrier)return '<span class="parcel-mark parcel-unknown" aria-label="快递待补">快递待补</span>';
+ const known=deliveryMarks.find(([re])=>re.test(carrier));
+ return '<span class="parcel-mark parcel-'+(known?.[2]||'generic')+'" title="'+esc(carrier)+'" aria-label="'+esc(carrier)+'">'+esc(known?.[1]||carrier)+'</span>';
+}
 const arrivalOpen=new Set();
 function groupArrivals(arrivals){
  const today=iso(), weekEnd=future(7), ids=['today','week','far','other'];
@@ -367,9 +398,8 @@ function groupArrivals(arrivals){
   const title=dateTitle(date), count=orders.length;
   return '<div class="arrival-node" data-arrival-date="'+esc(date)+'"><header class="between arrival-head"><div><strong>'+title+'</strong>'+(['今天','明天'].includes(title)?'<span class="arrival-date"> '+fmt(date)+'</span>':date&&date<today?'<span class="arrival-date"> 已过预计日</span>':'')+'<span class="arrival-count">'+count+' 批</span></div></header>'+
    '<div class="arrival-lane" role="group" '+(count>4?'tabindex="0" ':'')+'aria-label="'+esc(title)+'的到货订单">'+orders.map((o,i)=>{
-    const n=pending(o), first=o.lines.find(l=>rest(l)>0);
-    const type=first?.type||'甜品', kinds=new Set(o.lines.filter(l=>rest(l)>0).map(l=>l.type)).size;
-    return '<button type="button" class="arrival-card '+hueAt(i,gi)+'" data-a="forecast-order" data-id="'+esc(o.id)+'" aria-label="'+esc('查看 '+o.shop+' '+n+' 个待收')+'"><span class="arrival-shop">'+esc(o.shop)+'</span><span class="arrival-kind">'+esc(type)+(kinds>1?' 等':'')+'</span><strong>'+n+'<small> 个</small></strong></button>';
+    const n=pending(o);
+    return '<button type="button" class="arrival-card '+hueAt(i,gi)+'" data-a="forecast-order" data-id="'+esc(o.id)+'" aria-label="'+esc('查看 '+o.shop+' 的订单详情，'+(o.carrier?o.carrier+'，':'')+n+' 个待收')+'"><span class="arrival-shop">'+esc(o.shop)+'</span>'+deliveryMark(o.carrier)+'<strong>×'+n+'</strong></button>';
    }).join('')+'</div></div>';
  }
  const todayOrders=sections.today.get(today);
@@ -526,7 +556,7 @@ function render(){
  const sc=$('screen'), wasPlan=sc.dataset.page==='plan';
  const lanes=wasPlan?[...sc.querySelectorAll('.arrival-lane')].map(l=>l.scrollLeft):[];
  sc.dataset.page=page;
- sc.innerHTML=page==='plan'?paintPlan():page==='order'?paintOrders():paintFridge();
+ sc.innerHTML=page==='plan'?paintPlan():page==='order'?(orderDetailId?paintOrderDetail(get(state.batches,orderDetailId)):paintOrders()):paintFridge();
  if(page==='plan'&&wasPlan){
   [...sc.querySelectorAll('.arrival-lane')].forEach((l,i)=>{l.scrollLeft=lanes[i]||0;});
  }
@@ -678,10 +708,33 @@ function adjustDate(o){
   Object.assign(o,{eta,ship,end},getOrderMeta(d));changed('订单信息已更新，库存没有变化');
  });
 }
-function details(o){
+let orderDetailId='', orderDetailReturn=null;
+function inspectOrder(o,origin=page){
+ const screen=$('screen');
+ orderDetailReturn={page:origin,top:screen.scrollTop,lanes:[...screen.querySelectorAll('.arrival-lane')].map(e=>e.scrollLeft)};
+ orderDetailId=o.id;page='order';screen.scrollTop=0;render();screen.scrollTop=0;
+ screen.querySelector('.order-detail-title')?.focus({preventScroll:true});
+}
+function returnFromOrder(){
+ const back=orderDetailReturn;go(back?.page||'order');
+ const screen=$('screen');screen.scrollTop=back?.top||0;
+ [...screen.querySelectorAll('.arrival-lane')].forEach((lane,i)=>{lane.scrollLeft=back?.lanes[i]||0;});
+}
+function orderDetailContent(o){
  const items=[['商家',o.shop],['购买平台',o.platform],['订单号',o.orderRef],['快递公司／平台',o.carrier],['快递单号',o.tracking],['预计到货',o.eta?fmt(o.eta):''],['实付',o.paid!=null?money(o.paid):'']];
- openDialog('这批的明细','<dl class="order-detail-meta">'+items.filter(([,v])=>v).map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>'+
- '<ul class="history order-detail-lines">'+o.lines.map(l=>'<li><div class="between"><strong>'+esc(typeName(l))+'</strong><span class="small">已收 '+l.got+' / '+l.qty+' 个</span></div><p class="small">品类：'+esc(l.type)+'</p></li>').join('')+'</ul>'+(o.note?'<p class="small">'+esc(o.note)+'</p>':''),'完成',()=>{});
+ return '<dl class="order-detail-meta">'+items.filter(([,v])=>v).map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>'+
+ '<ul class="history order-detail-lines">'+o.lines.map(l=>'<li><div class="between"><strong>'+esc(typeName(l))+'</strong><span class="small">已收 '+l.got+' / '+l.qty+' 个</span></div><p class="small">品类：'+esc(l.type)+'</p></li>').join('')+'</ul>'+(o.note?'<p class="small">'+esc(o.note)+'</p>':'');
+}
+function paintOrderDetail(o){
+ if(!o)return paintOrders();
+ const n=pending(o), sum=total(o), label=orderDetailReturn?.page==='plan'?'返回计划':'返回订单';
+ return '<div class="order-detail-page">'+b('‹ '+label,'order-back','','link detail-back')+
+ '<header class="detail-header"><p>订单详情</p><h2 class="order-detail-title" tabindex="-1">'+esc(o.shop)+'</h2><span>'+(n?'还待收 '+n+' 个':'已收齐')+' · 已收 '+(sum-n)+' / '+sum+'</span></header>'+
+ section('订单与商品',orderDetailContent(o))+
+ '<footer class="row detail-commands">'+b('编辑订单信息','date-edit',o.id,'btn')+(n?b('确认到货','receive',o.id,'btn primary'):'')+'</footer></div>';
+}
+function details(o){
+ openDialog('这批的明细',orderDetailContent(o),'完成',()=>{});
 }
 function lineSource(item){
  const o=get(state.batches,item.batch), line=o&&get(o.lines,item.lineId);
@@ -781,11 +834,12 @@ document.addEventListener('click',e=>{
  else if(act==='remind'&&p&&new Date(p.opens)>Date.now())calendarReminder(p);
  else if(act==='batch-from'&&p)openBatch(p);
  else if(act==='batch-new')openBatch();
- else if(act==='forecast-order'&&o){orderView='pending';go('order');lookAt('[data-batch='+CSS.escape(o.id)+'] [data-a=receive]');}
+ else if(act==='forecast-order'&&o)inspectOrder(o,'plan');
  else if(act==='order-view'){orderView=id;render();}
  else if(act==='date-edit'&&o)adjustDate(o);
  else if(act==='receive'&&o)openReceive(o);
- else if(act==='batch-details'&&o)details(o);
+ else if(act==='batch-details'&&o)inspectOrder(o,'order');
+ else if(act==='order-back')returnFromOrder();
  else if(act==='settings')openSettings();
  else if(act==='sub')toggleView(id,true);
  else if(act==='group'){const was=expanded.has(id);expanded.clear();if(!was)expanded.add(id);render();[...$('screen').querySelectorAll('[data-a=group]')].find(x=>x.dataset.id===id)?.focus({preventScroll:true});if(!was){const detail=$('stock-selected'), sc=$('screen');if(detail){const gap=detail.getBoundingClientRect().top-sc.getBoundingClientRect().bottom;if(gap>-45)sc.scrollTop+=gap+70;}}}
