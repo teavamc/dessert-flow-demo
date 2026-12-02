@@ -4,30 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="demo-revision" content="complete-flow">
 <title>手作甜品 · 产品动线原型</title>
 <style>
 :root{--paper:#fff;--bg:#f5f5f6;--ink:#24272d;--muted:#60656e;--rule:#e9e9ec;--soft:#f2f2f4;--tint:#24658f;--shadow:0 8px 26px rgba(40,45,60,.07);font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--bg)}
 *{box-sizing:border-box}body{margin:0}h1,h2,.serif{font-family:"Songti SC","Noto Serif CJK SC","STSong",SimSun,serif;font-weight:700}h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.055em;margin:10px 0 16px}h2{font-size:40px;line-height:1.15;margin:0;letter-spacing:-.05em}h3{margin:8px 0 2px;font-size:22px;line-height:1.28}p{margin:0}.canvas{max-width:1060px;min-height:100svh;margin:auto;padding:38px 38px 50px;display:grid;grid-template-columns:minmax(285px,1fr) minmax(360px,440px);gap:clamp(34px,7vw,100px);align-items:start}.intro{padding-top:24px}.eyebrow{font-size:12px;letter-spacing:.14em;font-weight:750;color:var(--tint)}.lede{font-size:15px;color:var(--muted);max-width:360px}.guide{list-style:none;padding:0;margin:26px 0 14px;display:grid;gap:5px}.guide button{width:100%;background:transparent;display:grid;grid-template-columns:30px 1fr;text-align:left;gap:7px;align-items:start;padding:9px;border-radius:12px}.guide button:hover,.guide button.current{background:#ebedf0}.guide strong{display:block;font-size:14px}.guide small{display:block;font-size:12px;color:var(--muted);margin-top:1px}.ordinal{font-variant-numeric:tabular-nums;font-weight:700;color:var(--tint);font-size:13px;padding-top:1px}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0;padding:14px 0;border-top:1px solid #e1e2e6;border-bottom:1px solid #e1e2e6}.facts strong{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}.facts span{font-size:12px;color:var(--muted)}.meta{font-size:12px;color:var(--muted);margin:12px 0}.intro-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.mobilehint{display:none}
 button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:inherit}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #1f78ac;outline-offset:3px}.demo-focus{box-shadow:0 0 0 2px #75a7cd!important}.link{color:var(--tint);background:transparent;font-size:14px;padding:10px 0;font-weight:700}.btn,.pill,.filter{background:var(--soft);border-radius:999px;padding:10px 15px;font-weight:700;font-size:14px;min-height:44px}.primary{background:#e4eef8;color:#215479}.btn:hover,.pill:hover,.filter:hover{background:#e8eaee}.btn.full{display:block;width:100%;margin-top:15px}.pale{background:#f7f7f8}
-.phone{position:sticky;top:20px;border:1px solid #e9e9ec;border-radius:34px;height:min(790px,calc(100svh - 55px));min-height:540px;background:var(--paper);box-shadow:var(--shadow);display:grid;grid-template-rows:1fr;overflow:hidden}.status{position:absolute;top:14px;left:26px;right:26px;font:700 11px/1.5 system-ui;color:#626977;display:flex;justify-content:space-between;pointer-events:none;z-index:2}.body{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#e7e9ee transparent;padding:49px 24px 20px;margin-bottom:85px;touch-action:pan-y;min-height:0}.head{display:flex;justify-content:space-between;gap:9px;align-items:center;margin-bottom:9px}.head h2{flex-shrink:0}.subtitle{font-size:14px;color:var(--muted);margin-bottom:20px}.section{margin-top:22px}.section-title{font-size:17px;font-weight:760;margin:0 0 9px}.card{border:1px solid var(--rule);border-radius:17px;padding:16px;margin:0 0 12px;background:#fff;overflow-wrap:anywhere}.card.emph{box-shadow:0 4px 15px #21233309}.tag{display:inline-block;border-radius:30px;background:#f1f2f4;color:#454b57;font-size:12px;padding:4px 9px;font-weight:740}.event{background:linear-gradient(105deg,#f4faff,#daeafb);color:#21597d}.row,.between{display:flex;gap:9px;align-items:center}.between{justify-content:space-between}.byline,.small{font-size:13px;color:var(--muted);margin-top:4px}.small{font-size:12px}.summary{font-weight:750;margin-top:13px}.timeline{border-left:2px solid #e6e9ed;margin-left:5px;padding-left:13px}.tick{padding:0 0 13px;position:relative}.tick::before{position:absolute;left:-18px;top:8px;width:8px;height:8px;background:#6a93ad;border-radius:100%;content:''}.tick .link{padding-bottom:0}.divider{border:0;border-top:1px solid var(--rule);margin:12px 0}.split{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.split .btn{padding-inline:7px}.zero{border:1px dashed #dcdde2;border-radius:17px;padding:24px 15px;color:var(--muted);font-size:14px;text-align:center}.bar{background:#ececef;height:5px;border-radius:8px;overflow:hidden;margin:10px 0}.bar i{height:100%;display:block;background:#9aafbf}.qty{font:700 52px/1.15 "Songti SC","Noto Serif CJK SC","STSong",serif;letter-spacing:-.06em;margin-right:5px}.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.filter{border:0;padding:7px 10px;min-height:39px;color:var(--muted);max-width:100%;font-size:13px}.seg{display:flex;flex-shrink:0;gap:4px;border-radius:999px;padding:3px;background:#f1f1f3}.seg button{margin:0;min-height:38px;padding:0 10px;font-size:13px;border-radius:40px;background:transparent;color:var(--muted)}.seg [aria-selected=true]{background:white;color:var(--tint);font-weight:750;box-shadow:0 1px 3px #0000000c}.gesture{margin-top:12px;color:var(--muted);font-size:12px}.toast{background:var(--soft);border-radius:12px;padding:3px 12px;min-height:48px;font-size:13px;margin-bottom:9px}.toast .link{flex-shrink:0}.history li{list-style:none;padding:11px 0;border-bottom:1px solid var(--rule)}.history li:last-child{border:0}.history{padding:0;margin:0}.positive{color:var(--tint)}.dock{position:absolute;bottom:13px;left:8%;right:8%;background:#fcfcfd;border:1px solid #ececef;border-radius:999px;box-shadow:0 3px 13px #24272d12;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:4px;z-index:3}.dock button{border-radius:999px;min-height:56px;display:grid;justify-items:center;align-content:center;gap:3px;background:transparent;color:var(--muted);font-size:13px}.dock button[aria-current=page]{background:#eeeff1;font-weight:750;color:var(--tint)}.dock svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
-dialog{border:1px solid var(--rule);border-radius:24px;padding:20px 22px;width:min(460px,calc(100vw - 28px));max-height:calc(100svh - 30px);overflow:auto;box-shadow:0 16px 50px #22232d20;color:var(--ink);background:white}dialog::backdrop{background:#24273155}.dl-title{font-size:24px}.fields{display:grid;gap:9px;margin:12px 0}.fields label{font-size:13px;font-weight:650;display:grid;gap:4px}.fields .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}input,textarea{min-width:0;width:100%;padding:8px 10px;border:1px solid #dedfe5;background:#fcfcfd;border-radius:9px;color:var(--ink);min-height:41px}textarea{resize:vertical}.error{font-size:13px;color:#9d3232;margin:4px 0}.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:14px}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-@media (max-width:720px){.canvas{padding:14px 12px 28px;display:flex;flex-direction:column;gap:16px;align-items:stretch}.intro{display:contents}.intro-top{order:0;padding:4px 6px}.wide{display:none}.intro-top h1{font-size:27px;margin:4px 0 4px;letter-spacing:-.04em}.intro-top .lede,.intro-top .eyebrow{display:none}.phone{order:1;position:relative;top:auto;height:calc(100svh - 84px);min-height:475px;border-radius:24px}.walk{order:2;padding:0 8px}.guide{margin-top:12px}.mobilehint{display:block;color:var(--muted);font-size:12px}.body{padding:45px 17px 18px}h2{font-size:34px}.btn{padding-inline:11px}.seg button{padding-inline:8px}.card{padding:13px}}
+.device{position:sticky;top:20px;justify-self:center;align-self:start;width:min(100%,386px,max(295px,calc((100svh - 55px)*.475)));aspect-ratio:71.8/151.08;padding:6px;border:1px solid #6b6d73;border-radius:40px;background:linear-gradient(117deg,#45464b,#28292d 58%,#56585e);box-shadow:inset 0 0 0 1px #96979d55,0 12px 28px #282d4026}.device::before,.device::after{content:'';position:absolute;right:-3px;width:2px;border-radius:2px;background:#64666d;pointer-events:none}.device::before{top:19%;height:8%}.device::after{top:30%;height:4.5%}.phone{position:absolute;inset:6px;border:2px solid #141518;border-radius:33px;background:var(--paper);display:grid;grid-template-rows:1fr;overflow:hidden;isolation:isolate}.camera{position:absolute;z-index:5;left:50%;top:12px;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#585b67 0%,#17181d 31%,#111216 68%);box-shadow:0 0 0 1px #11121612;pointer-events:none}.system-bar{position:absolute;z-index:5;bottom:5px;left:50%;transform:translateX(-50%);width:30%;height:3px;border-radius:999px;background:#292b30;pointer-events:none}.status{position:absolute;top:14px;left:26px;right:26px;font:700 11px/1.5 system-ui;color:#626977;display:flex;justify-content:space-between;pointer-events:none;z-index:2}.body{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#e7e9ee transparent;padding:49px 24px 20px;margin-bottom:85px;touch-action:pan-y;min-height:0}.head{display:flex;justify-content:space-between;gap:9px;align-items:center;margin-bottom:9px}.head h2{flex-shrink:0}.subtitle{font-size:14px;color:var(--muted);margin-bottom:20px}.section{margin-top:22px}.section-top{margin-bottom:9px}.section-top .section-title{margin:0}.section-title{font-size:17px;font-weight:760;margin:0 0 9px}.card{border:1px solid var(--rule);border-radius:17px;padding:16px;margin:0 0 12px;background:#fff;overflow-wrap:anywhere}.card.emph{box-shadow:0 4px 15px #21233309}.tag{display:inline-block;border-radius:30px;background:#f1f2f4;color:#454b57;font-size:12px;padding:4px 9px;font-weight:740}.event{background:linear-gradient(105deg,#f4faff,#daeafb);color:#21597d}.row,.between{display:flex;gap:9px;align-items:center}.between{justify-content:space-between}.byline,.small{font-size:13px;color:var(--muted);margin-top:4px}.small{font-size:12px}.summary{font-weight:750;margin-top:13px}.timeline{border-left:2px solid #e6e9ed;margin-left:5px;padding-left:13px}.tick{padding:0 0 13px;position:relative}.tick::before{position:absolute;left:-18px;top:8px;width:8px;height:8px;background:#6a93ad;border-radius:100%;content:''}.tick .link{padding-bottom:0}.divider{border:0;border-top:1px solid var(--rule);margin:12px 0}.split{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.split .btn{padding-inline:7px}.zero{border:1px dashed #dcdde2;border-radius:17px;padding:24px 15px;color:var(--muted);font-size:14px;text-align:center}.bar{background:#ececef;height:5px;border-radius:8px;overflow:hidden;margin:10px 0}.bar i{height:100%;display:block;background:#9aafbf}.qty{font:700 52px/1.15 "Songti SC","Noto Serif CJK SC","STSong",serif;letter-spacing:-.06em;margin-right:5px}.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.filter{border:0;padding:7px 10px;min-height:39px;color:var(--muted);max-width:100%;font-size:13px}.seg{display:flex;flex-shrink:0;gap:4px;border-radius:999px;padding:3px;background:#f1f1f3}.seg button{margin:0;min-height:38px;padding:0 10px;font-size:13px;border-radius:40px;background:transparent;color:var(--muted)}.seg [aria-selected=true]{background:white;color:var(--tint);font-weight:750;box-shadow:0 1px 3px #0000000c}.gesture{margin-top:12px;color:var(--muted);font-size:12px}.toast{background:var(--soft);border-radius:12px;padding:3px 12px;min-height:48px;font-size:13px;margin-bottom:9px}.toast .link{flex-shrink:0}.history li{list-style:none;padding:11px 0;border-bottom:1px solid var(--rule)}.history li:last-child{border:0}.history{padding:0;margin:0}.positive{color:var(--tint)}.dock{position:absolute;bottom:13px;left:8%;right:8%;background:#fcfcfd;border:1px solid #ececef;border-radius:999px;box-shadow:0 3px 13px #24272d12;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:4px;z-index:3}.dock button{border-radius:999px;min-height:56px;display:grid;justify-items:center;align-content:center;gap:3px;background:transparent;color:var(--muted);font-size:13px}.dock button[aria-current=page]{background:#eeeff1;font-weight:750;color:var(--tint)}.dock svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.phone-overlay{position:absolute;inset:0;z-index:4;display:grid;grid-template: minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:27px 12px 17px;background:#24273155;overscroll-behavior:contain}.phone-overlay[hidden]{display:none}.phone-overlay dialog{position:relative;inset:auto;margin:0;border:1px solid var(--rule);border-radius:19px;padding:16px 15px;width:100%;max-width:100%;max-height:100%;min-height:0;overflow:auto;overscroll-behavior:contain;box-shadow:0 12px 30px #22232d30;color:var(--ink);background:white}.dl-title{font-size:24px}.fields{display:grid;gap:9px;margin:12px 0}.fields label{font-size:13px;font-weight:650;display:grid;gap:4px}.fields .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}input,textarea{min-width:0;width:100%;padding:8px 10px;border:1px solid #dedfe5;background:#fcfcfd;border-radius:9px;color:var(--ink);min-height:41px}textarea{resize:vertical}.error{font-size:13px;color:#9d3232;margin:4px 0}.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:14px}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media (max-width:720px){.canvas{padding:14px 12px 28px;display:flex;flex-direction:column;gap:16px;align-items:stretch}.intro{display:contents}.intro-top{order:0;padding:4px 6px}.wide{display:none}.intro-top h1{font-size:27px;margin:4px 0 4px;letter-spacing:-.04em}.intro-top .lede,.intro-top .eyebrow{display:none}.device{order:1;position:relative;top:auto;width:min(100%,386px);align-self:center}.walk{order:2;padding:0 8px}.guide{margin-top:12px}.mobilehint{display:block;color:var(--muted);font-size:12px}.body{padding:45px 17px 18px}h2{font-size:34px}.btn{padding-inline:11px}.seg button{padding-inline:8px}.card{padding:13px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <main class="canvas">
 <aside class="intro" aria-label="演示说明">
-  <div class="intro-top"><div class="eyebrow">可操作原型 · 不连接服务器</div><h1>手作甜品<br class="wide">购买动线</h1><p class="lede">从想买，到手里还有几个。用山谷烘焙的一单，检查计划、订单和冰箱能不能接上。</p><p class="mobilehint">可直接操作。下方附完整演示步骤。</p></div>
+  <div class="intro-top"><div class="eyebrow">可操作原型 · 不连接服务器</div><h1>手作甜品<br class="wide">购买动线</h1><p class="lede">从看到商家开团消息，到冰箱库存发生变化。跟着同一单走完整个过程。</p><p class="mobilehint">看到开团消息 → 记计划、设提醒 → 买后记订单、跟排单 → 分批到货入库 → 吃掉扣减、查记录。下方可逐步演示。</p></div>
   <div class="walk"><ol class="guide" id="guide" aria-label="动线步骤"></ol><div class="facts" id="facts"></div><div class="intro-actions"><button class="btn primary" id="next">下一步</button><button class="link" id="reset">重置演示</button></div><p class="meta">支持直接点界面，也可按步骤走。所有数据只保存在当前浏览器；提醒只演示状态，不会发通知。示例金额及日期为虚构。</p></div>
 </aside>
-<section class="phone" aria-label="手机界面原型">
+<div class="device"><section class="phone" aria-label="手机界面原型">
+  <span class="camera" aria-hidden="true"></span><span class="system-bar" aria-hidden="true"></span>
   <div class="status" aria-hidden="true"><span>9:41</span><span>▂▃▅ &nbsp; ▰</span></div>
   <div class="body" id="screen"></div>
   <nav class="dock" id="dock" aria-label="底部导航"></nav>
-</section>
+  <div id="phoneOverlay" class="phone-overlay" hidden><dialog id="modal" aria-labelledby="dialogLabel" aria-modal="true"><form id="form"><header class="between"><strong class="dl-title" id="dialogLabel"></strong><button class="link" type="button" id="close" aria-label="关闭">关闭</button></header><div id="fields" class="fields"></div><p id="err" class="error" aria-live="polite"></p><footer class="dialog-actions"><button class="btn pale" type="button" id="cancel">取消</button><button class="btn primary" id="save" type="submit">保存</button></footer></form></dialog></div>
+</section></div>
 </main>
-<dialog id="modal" aria-labelledby="dialogLabel"><form id="form"><header class="between"><strong class="dl-title" id="dialogLabel"></strong><button class="link" type="button" id="close" aria-label="关闭">关闭</button></header><div id="fields" class="fields"></div><p id="err" class="error" aria-live="polite"></p><footer class="dialog-actions"><button class="btn pale" type="button" id="cancel">取消</button><button class="btn primary" id="save" type="submit">保存</button></footer></form></dialog>
 <div id="announce" class="visually-hidden" role="status" aria-live="polite"></div>
 <script>
 'use strict';
@@ -35,8 +37,7 @@ const $=id=>document.getElementById(id);
 const key='handmade-flow-v1';
 const names={plan:'计划',order:'订单',fridge:'冰箱'};
 const icons={plan:'<rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v5m10-5v5M3 10h18"/>',order:'<rect x="3" y="5" width="18" height="15" rx="4"/><path d="M3 10h18m-11 4h4"/>',fridge:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M6 10h12M9 13v4"/>'};
-const sample={id:'bagel',name:'伯爵贝果',shop:'山谷烘焙',type:'贝果',opens:'2026-12-05T20:00',budget:96,link:'',note:'提前给冰箱留位置',remind:false};
-const seed=()=>({plans:[{...sample},{id:'next-dairy',name:'下次开团',shop:'奶油日记',type:'甜品',opens:'',budget:null,link:'',note:'',remind:false}],orders:[{id:'scone',plan:null,name:'海盐司康',shop:'麦屿',type:'司康',qty:4,received:0,paid:72,ship:'2026-12-07',end:'2026-12-09',eta:'',shipChanged:false}],events:[],seq:1,undo:null,g:0});
+const seed=()=>({plans:[{id:'next-dairy',name:'下次开团',shop:'奶油日记',type:'甜品',opens:'',budget:null,link:'',note:'',remind:false}],orders:[{id:'scone',plan:null,name:'海盐司康',shop:'麦屿',type:'司康',qty:4,received:0,paid:72,ship:'2026-12-07',end:'2026-12-09',eta:'',shipChanged:false}],events:[],seq:1,undo:null,g:0});
 function load(){try{const x=JSON.parse(localStorage.getItem(key));if(x&&x.plans&&x.orders&&x.events)return x;}catch(e){}return seed();}
 let state=load(), page='plan', sub='stock', shop='', type='', filterOrders='pending', submit=null, lastFocus=null;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -46,6 +47,7 @@ const fmt=v=>v?Number(v.slice(5,7))+' 月 '+Number(v.slice(8,10))+' 日'+(v.incl
 const shipText=o=>o.ship?(o.end&&o.end!==o.ship?fmt(o.ship)+' 至 '+fmt(o.end):fmt(o.ship)):'未定';
 const target=()=>state.orders.find(o=>o.plan==='bagel');
 const planTarget=()=>state.plans.find(o=>o.id==='bagel');
+const trackedKey=()=>{const p=target()||planTarget();return p?productKey(p):null;};
 const remaining=o=>o.qty-o.received;
 const productKey=o=>[o.shop,o.name,o.type].map(v=>v.trim()).join('\u001f');
 const itemQty=k=>state.events.filter(e=>e.k===k).reduce((n,e)=>n+e.delta,0);
@@ -55,7 +57,7 @@ function switchTo(p,s){page=p;if(s)sub=s;$('screen').scrollTop=0;render();}
 function toggleSub(s,focus=false){if(sub===s)return;sub=s;if(s==='history'&&state.g===5){state.g=6;saveState();}render();$('screen').scrollTop=0;if(focus)$('screen').querySelector('[aria-selected=true]')?.focus();}
 function change(s=''){ saveState();render();if(s)raise(s); }
 const stepInfo=[
- ['订个开团提醒','示例：12 月 5 日 20:00，预算 ¥96。'],
+ ['设置开团提醒','有开团时间才能设置；原型不发送通知。'],
  ['买完记订单','沿用店家和商品，补上实付和数量。'],
  ['改一次排单','发货往后推，不改变库存。'],
  ['先收到 4 个','按实收数量入库，剩 2 个仍待收。'],
@@ -63,9 +65,11 @@ const stepInfo=[
  ['翻到变动记录','左滑冰箱，核对 +4 和 −1。'],
 ];
 function renderGuide(){
- $('guide').innerHTML=stepInfo.map(([a,b],i)=>`<li><button type="button" data-a="guide" data-id="${i}" class="${i===state.g?'current':''}" ${i===state.g?'aria-current="step"':''}><span class="ordinal">${i<state.g?'✓':String(i+1).padStart(2,'0')}</span><span><strong>${a}</strong><small>${b}</small></span></button></li>`).join('');
- const o=target(), n=itemQty(productKey(sample));$('facts').innerHTML=`<div><strong id="metricPaid">${o?cash(o.paid):'—'}</strong><span>示例订单实付</span></div><div><strong id="metricPending">${o?remaining(o):'—'}</strong><span>未收 · 个</span></div><div><strong id="metricStock">${n}</strong><span>现存 · 个</span></div>`;
- $('next').textContent=state.g>=6?'回看变动记录':'下一步：'+stepInfo[state.g][0];
+ const step=(target()||planTarget()?.opens)?state.g:-1;
+ const all=[['看到开团消息，记计划','把店家、甜品和开团时间录进去。日期未知也能先存。'],...stepInfo];
+ $('guide').innerHTML=all.map(([a,b],index)=>{const i=index-1;return `<li><button type="button" data-a="guide" data-id="${i}" class="${i===step?'current':''}" ${i===step?'aria-current="step"':''}><span class="ordinal">${i<step?'✓':String(index+1).padStart(2,'0')}</span><span><strong>${a}</strong><small>${b}</small></span></button></li>`;}).join('');
+ const o=target(), n=itemQty(trackedKey());$('facts').innerHTML=`<div><strong id="metricPaid">${o?cash(o.paid):'—'}</strong><span>示例订单实付</span></div><div><strong id="metricPending">${o?remaining(o):'—'}</strong><span>未收 · 个</span></div><div><strong id="metricStock">${n}</strong><span>现存 · 个</span></div>`;
+ $('next').textContent=step>=6?'回看变动记录':'下一步：'+all[step+1][0];
 }
 function head(title,desc,ctrl=''){return `<header class="head"><h2>${title}</h2>${ctrl}</header><p class="subtitle">${desc}</p>`;}
 function button(z,a,d='',cls='btn'){return `<button type="button" class="${cls}" data-a="${a}" data-id="${esc(d)}">${esc(z)}</button>`;}
@@ -75,8 +79,8 @@ function paintPlan(){
  const undated=active.filter(p=>!p.opens);
  const shipping=state.orders.filter(o=>remaining(o)>0).sort((a,b)=>(a.ship||'9999').localeCompare(b.ship||'9999'));
  const budget=active.filter(p=>p.budget!=null).reduce((a,p)=>a+p.budget,0);
- return head('接下来',`开团与预计发货 · 计划预算 ${cash(budget)}`,button('＋ 新计划','plan-new','','pill'))+
- `<div class="section"><div class="section-title">即将开团</div>${upcoming.length?upcoming.map((p,i)=>`<article class="card ${i===0?'emph':''}"><span class="tag event">${fmt(p.opens)} 开团</span><h3 class="serif">${esc(p.name)}</h3><p class="byline">${esc(p.shop)} · 预算 ${cash(p.budget)}</p>${p.note?`<p class="small">${esc(p.note)}</p>`:''}<div class="split">${button(p.remind?'提醒已设':'开团前提醒我','remind',p.id)}${button('买到了，记订单','order-from',p.id)}</div><div class="between">${button('编辑计划','plan-edit',p.id,'link')}${p.link&&/^https?:\/\//i.test(p.link)?`<a class="link" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">打开开团链接</a>`:''}</div></article>`).join(''):'<p class="zero">还没有确定日期的开团计划。</p>'}</div>
+ return head('接下来',`开团与预计发货 · 计划预算 ${cash(budget)}`)+
+ `<div class="section"><div class="between section-top"><h3 class="section-title">即将开团</h3>${button("＋ 记开团","plan-new","","pill")}</div>${upcoming.length?upcoming.map((p,i)=>`<article class="card ${i===0?'emph':''}"><span class="tag event">${fmt(p.opens)} 开团</span><h3 class="serif">${esc(p.name)}</h3><p class="byline">${esc(p.shop)} · 预算 ${cash(p.budget)}</p>${p.note?`<p class="small">${esc(p.note)}</p>`:''}<div class="split">${button(p.remind?'提醒已设':'开团前提醒我','remind',p.id)}${button('买到了，记订单','order-from',p.id)}</div><div class="between">${button('编辑计划','plan-edit',p.id,'link')}${p.link&&/^https?:\/\//i.test(p.link)?`<a class="link" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">打开开团链接</a>`:''}</div></article>`).join(''):'<p class="zero">看到商家的开团消息后，点「＋ 记开团」。时间还没公布也可以先记。</p>'}</div>
  <section class="section"><div class="section-title">接下来的发货</div>${shipping.length?`<div class="timeline">${shipping.map(o=>`<div class="tick"><div class="between"><strong>${shipText(o)}</strong><span class="tag">预计发货</span></div><div>${esc(o.name)} · ${esc(o.shop)}</div><p class="byline">${remaining(o)} 个未收 · ${o.eta?'预计到货 '+fmt(o.eta):'到货时间未定'}</p></div>`).join('')}</div>`:'<p class="zero">没有待收的订单。</p>'}</section>
  <section class="section"><div class="section-title">开团时间待公布</div>${undated.length?undated.map(p=>`<article class="card"><div class="between"><strong>${esc(p.name)} · ${esc(p.shop)}</strong>${button('补时间','plan-edit',p.id,'link')}</div>${p.note?`<p class="small">${esc(p.note)}</p>`:''}<p class="small">${button('买到了，记订单','order-from',p.id,'link')}</p></article>`).join(''):'<p class="small">目前没有日期未定的计划。</p>'}</section>`;
 }
@@ -112,20 +116,40 @@ const field=(label,name,v='',ty='text',attrs='')=>`<label>${label}<input name="$
 const note=v=>`<label>备注（可选）<textarea name="note" rows="2">${esc(v||'')}</textarea></label>`;
 function formDialog(title,html,label,handler){
  lastFocus=document.activeElement; $('dialogLabel').textContent=title;$('fields').innerHTML=html;$('err').textContent='';$('save').textContent=label;submit=handler;
- if(!$('modal').open)$('modal').showModal();
+ $('phoneOverlay').hidden=false; $('screen').inert=true; $('dock').inert=true; document.querySelector('.intro').inert=true;
+ if(!$('modal').open)$('modal').show();
+ $('close').focus({preventScroll:true});
+ document.querySelector('.device').scrollIntoView({block:'nearest'});
 }
-function close(){if($('modal').open)$('modal').close(); if(lastFocus&&lastFocus.isConnected)lastFocus.focus(); }
-function addPlan(old){
- const p=old||{}, fields=field('店家','shop',p.shop,'text','required maxlength="50"')+field('甜品','name',p.name,'text','required maxlength="50"')+
+function close(){
+ if(!$('modal').open)return;
+ $('modal').close();$('phoneOverlay').hidden=true;
+ $('screen').inert=false;$('dock').inert=false;document.querySelector('.intro').inert=false;
+ const back=lastFocus?.isConnected?lastFocus:$('dock').querySelector('[aria-current="page"]');
+ back?.focus({preventScroll:true});
+}
+$('phoneOverlay').addEventListener('click',e=>{if(e.target===$('phoneOverlay'))close();});
+$('modal').addEventListener('keydown',e=>{
+ if(e.key==='Escape'){e.preventDefault();close();return;}
+ if(e.key!=='Tab')return;
+ const items=[...$('modal').querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href]')];
+ if(!items.length)return;
+ const first=items[0],last=items[items.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+});
+function addPlan(old,guide=false){
+ const hint=guide&&!old?'<p class="byline">假设你在群里看到：山谷烘焙的伯爵贝果（品类：贝果）12 月 5 日 20:00 开团，准备花 ¥96。把这些信息记下来。</p>':'';
+ const p=old||{}, fields=hint+field('店家','shop',p.shop,'text','required maxlength="50"')+field('甜品','name',p.name,'text','required maxlength="50"')+
  '<div class="two">'+field('品类','type',p.type,'text','required maxlength="30"')+field('计划预算（元）','budget',p.budget,'number','min="0" step="0.01"')+'</div>'+
  field('开团时间（空白表示待公布）','opens',p.opens,'datetime-local')+field('开团链接（可选）','link',p.link,'url')+note(p.note);
  formDialog(old?'编辑计划':'新建计划',fields,'保存计划',d=>{
   const v=common(d);
   const raw=d.get('budget'), money=raw===''?null:Number(raw);
   if(money!==null&&(!Number.isFinite(money)||money<0))throw Error('请填写有效预算。');
-  const newData={...v,id:p.id||id(),opens:String(d.get('opens')),budget:money,link:String(d.get('link')||''),remind:!!d.get('opens')&&d.get('opens')===p.opens&&!!p.remind};
+  const newData={...v,id:p.id||(!planTarget()?'bagel':id()),opens:String(d.get('opens')),budget:money,link:String(d.get('link')||''),remind:!!d.get('opens')&&d.get('opens')===p.opens&&!!p.remind};
   if(old)Object.assign(old,newData);else state.plans.unshift(newData);
-  switchTo('plan');change('计划已保存');
+  switchTo('plan');change(newData.opens?'已保存到即将开团':'已保存到开团时间待公布');
  });
 }
 function common(d){
@@ -156,7 +180,8 @@ function addOrder(p,guide=false){
  });
 }
 function editShip(o,guide=false){
- const pre=guide?{...o,ship:'2026-12-08',end:'2026-12-09'}:o;
+ const nextDay=(d,n)=>{const date=new Date(Date.parse(d+'T00:00:00Z')+n*86400000);return date.toISOString().slice(0,10);};
+ const pre=guide?{...o,ship:nextDay(o.ship||'2026-12-06',2),end:nextDay(o.end||o.ship||'2026-12-06',3)}:o;
  formDialog('修改排单',dateFields(pre)+note(o.note),'保存排单',d=>{
   const v=dates(d);
   if(v.ship!==o.ship||v.end!==o.end)o.shipChanged=true;
@@ -182,12 +207,20 @@ function receive(o,guide=false){
   change('已入库 '+n+' 个');
  });
 }
-function consume(e){if(itemQty(e.k)<=0)return;const h=addEvent(e,-1,'吃掉一个');state.undo=h.id;if(e.k===productKey(sample)&&state.g===4)state.g=5;change('库存减 1，当前剩 '+h.balance+' 个');}
+function consume(e){if(itemQty(e.k)<=0)return;const h=addEvent(e,-1,'吃掉一个');state.undo=h.id;if(e.k===trackedKey()&&state.g===4)state.g=5;change('库存减 1，当前剩 '+h.balance+' 个');}
 function undo(){
  const e=state.events.find(x=>x.id===state.undo);if(!e)return;addEvent(e,1,'撤销扣减');state.undo=null;change('已撤销扣减');
 }
 function guideFocus(b){if(!b)return;document.querySelectorAll('.demo-focus').forEach(e=>e.classList.remove('demo-focus'));b.classList.add('demo-focus');b.focus();b.scrollIntoView({block:'nearest'});}
 function guide(i){
+ const pending=planTarget();
+ if(i===-1||(!target()&&!pending?.opens)){
+  switchTo('plan');
+  if(!pending){addPlan(null,true);return;}
+  if(!pending.opens){addPlan(pending,true);return;}
+  guideFocus([...$('screen').querySelectorAll('[data-a="plan-edit"]')].find(b=>b.dataset.id===pending.id)||$('screen').querySelector('[data-a="plan-new"]'));
+  return;
+ }
  if(i===6){switchTo('fridge','history');return;}
  if(i>state.g){raise('请先完成上一步');guide(state.g);return;}
  const p=planTarget(),o=target();
@@ -195,7 +228,7 @@ function guide(i){
  if(i===1){if(o){switchTo('order');return;}switchTo('plan');addOrder(p,true);return;}
  if(i===2&&o){switchTo('order');editShip(o,true);return;}
  if(i===3&&o){switchTo('order');receive(o,true);return;}
- if(i===4){shop='';type='';switchTo('fridge','stock');const e=state.events.find(x=>x.k===productKey(sample));let b=e&&[...$('screen').querySelectorAll('[data-a="eat"]')].find(btn=>state.events.find(h=>h.id===btn.dataset.id)?.k===e.k);guideFocus(b);return;}
+ if(i===4){shop='';type='';switchTo('fridge','stock');const e=state.events.find(x=>x.k===trackedKey());let b=e&&[...$('screen').querySelectorAll('[data-a="eat"]')].find(btn=>state.events.find(h=>h.id===btn.dataset.id)?.k===e.k);guideFocus(b);return;}
  if(i===5){switchTo('fridge','stock');const b=$('tab-history');guideFocus(b);raise('请左滑，或点变动记录');}
 }
 document.addEventListener('click',e=>{
@@ -221,7 +254,7 @@ $('screen').addEventListener('change',e=>{
 });
 $('form').addEventListener('submit',e=>{e.preventDefault();try{if(!submit)return;submit(new FormData(e.target));close();}catch(err){$('err').textContent=err.message;}});
 $('close').onclick=close;$('cancel').onclick=close;
-$('next').onclick=()=>guide(state.g);
+$('next').onclick=()=>guide((target()||planTarget()?.opens)?state.g:-1);
 $('reset').onclick=()=>formDialog('重置演示？','<p>只清空这个 HTML 原型里保存的试填数据，并恢复初始示例。</p>','确认重置',()=>{state=seed();shop='';type='';filterOrders='pending';switchTo('plan','stock');change('演示已重置');});
 $('screen').addEventListener('keydown',e=>{
  if(page==='fridge'&&e.target.getAttribute('role')==='tab'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();toggleSub(e.key==='ArrowRight'?'history':'stock',true);}
