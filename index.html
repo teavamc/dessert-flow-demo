@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="demo-revision" content="arrival-order-details-v8">
-<title>手作甜品 · 产品动线原型</title>
+<meta name="demo-revision" content="prd-interaction-canvas-v9">
+<title>手作甜品 · 交互画布</title>
 <style>
 :root{--paper:#fff;--bg:#f5f5f6;--ink:#24272d;--muted:#60656e;--rule:#e9e9ec;--soft:#f2f2f4;--tint:#24658f;--shadow:0 8px 26px rgba(40,45,60,.07);font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--bg)}
 *{box-sizing:border-box}body{margin:0}h1,h2,.serif{font-family:"Songti SC","Noto Serif CJK SC","STSong",SimSun,serif;font-weight:700}h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.055em;margin:10px 0 16px}h2{font-size:40px;line-height:1.15;margin:0;letter-spacing:-.05em}h3{margin:8px 0 2px;font-size:22px;line-height:1.28}p{margin:0}.canvas{max-width:1060px;min-height:100svh;margin:auto;padding:38px 38px 50px;display:grid;grid-template-columns:minmax(285px,1fr) minmax(360px,440px);gap:clamp(34px,7vw,100px);align-items:start}.intro{padding-top:24px}.eyebrow{font-size:12px;letter-spacing:.14em;font-weight:750;color:var(--tint)}.lede{font-size:15px;color:var(--muted);max-width:360px}.guide{list-style:none;padding:0;margin:26px 0 14px;display:grid;gap:5px}.guide button{width:100%;background:transparent;display:grid;grid-template-columns:30px 1fr;text-align:left;gap:7px;align-items:start;padding:9px;border-radius:12px}.guide button:hover,.guide button.current{background:#ebedf0}.guide strong{display:block;font-size:14px}.guide small{display:block;font-size:12px;color:var(--muted);margin-top:1px}.ordinal{font-variant-numeric:tabular-nums;font-weight:700;color:var(--tint);font-size:13px;padding-top:1px}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0;padding:14px 0;border-top:1px solid #e1e2e6;border-bottom:1px solid #e1e2e6}.facts strong{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}.facts span{font-size:12px;color:var(--muted)}.meta{font-size:12px;color:var(--muted);margin:12px 0}.intro-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.mobilehint{display:none}
@@ -242,10 +242,75 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:i
 .deck-face .drop-card{box-shadow:inset 0 1px 0 #fff9,0 3px 9px #24354c10}
 .drop-buy{background:linear-gradient(145deg,#416b89,#345c7a);color:#fff}
 .stock-tile[aria-expanded=true]{box-shadow:inset 0 0 0 1px var(--wash-ink)}
+.prd-document{--prd-paper:#f8f9fb;--prd-text:#202a35;--prd-mute:#576778;--prd-line:#e0e5eb;--prd-accent:#385d7d;color:var(--prd-text);max-width:1500px;margin:0 auto;padding:0 34px 22px}
+.prd-top{display:flex;align-items:center;justify-content:space-between;min-height:57px;border-bottom:1px solid #dfe4ea;font-size:12px;color:var(--prd-mute)}
+.prd-top>span{white-space:nowrap}.prd-top>span i{width:4px;height:4px;background:#7b95ab;border-radius:100%;display:inline-block;vertical-align:middle;margin:0 4px}
+.prd-wordmark{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:760;text-decoration:none;color:var(--prd-text)}.prd-wordmark span{padding:2px 6px;border:1px solid #dae5f0;background:#eaf2f8;border-radius:6px;color:#436b88}
+.prd-cover{padding:26px 0 21px;min-width:0}.prd-kicker{font-size:11px;font-weight:740;letter-spacing:.13em;color:#456783}.prd-kicker span{margin:0 5px;color:#9aa9b6}
+.prd-cover h1{margin:6px 0 6px;line-height:1.12;font-size:clamp(36px,5vw,68px);letter-spacing:-.07em}.prd-cover h1 span{margin-left:.22em;font-weight:700;color:#50708b}
+.prd-cover p{color:var(--prd-mute);font-size:13px;line-height:1.65}
+.prd-bar{display:flex;justify-content:space-between;gap:9px;align-items:center;border-top:1px solid #e2e6eb;padding:9px 0}
+.prd-index,.prd-controls{display:flex;gap:5px;align-items:center}.prd-controls{flex:none}
+.prd-index button,.prd-controls button{background:#fff;border:1px solid #dce3ea;border-radius:7px;min-height:31px;padding:4px 8px;font-size:11px;font-weight:710;color:#3f5870;white-space:nowrap}
+.prd-index button:hover,.prd-controls button:hover{background:#eaf1f7}.prd-controls output{font-size:11px;font-variant-numeric:tabular-nums;min-width:31px;text-align:center;color:var(--prd-mute)}
+.prd-viewport{overflow-x:auto;max-width:100%;background:#f4f7fa;border:1px solid #dce3ea;border-radius:15px;scrollbar-color:#d0dbe5 #eef1f6}.prd-viewport.panning{cursor:grabbing;user-select:none}
+.prd-plane{position:relative;min-width:0}.prd-world{transform-origin:top left;transform:scale(var(--prd-scale,1));position:absolute;left:0;top:0;overflow:hidden;background-color:#f4f7fa;background-image:radial-gradient(#c3cfdb 0.7px,transparent 0.7px);background-size:15px 15px}
+.prd-footer{display:flex;justify-content:space-between;gap:10px;color:var(--prd-mute);font-size:11px;padding:11px 0}
+.prd-lane{position:absolute;z-index:0;border:1px solid #e2e8ef;background:#f5f8fbdf;border-radius:15px}.prd-lane.order{background:#f7f8fcdf}.prd-lane.fridge{background:#f4f8f6df}
+.prd-lane>div{display:flex;align-items:center;gap:8px;position:absolute;top:13px;left:13px;width:calc(100% - 26px);border-bottom:1px solid #e4eaf0;padding:0 0 7px;white-space:nowrap}
+.prd-lane>div span{font-size:11px;font-weight:750;color:#466787}.prd-lane>div strong{font-size:17px}.prd-lane>div small{color:#586878;font-size:11px;margin-left:auto}
+.prd-node{position:absolute;z-index:3;min-width:0;background:#fff;border:1px solid #dce4ed;border-radius:12px;padding:10px 10px 9px;box-shadow:0 2px 5px #293f5510;overflow:hidden}
+.prd-node-head{min-height:24px;display:flex;gap:6px;align-items:center;border-bottom:1px solid #e9edf2;padding:0 0 6px;margin:0 0 8px}
+.prd-node-head .prd-code{color:#446985;font:720 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:#edf3f8;border:1px solid #e4edf5;border-radius:4px;padding:3px 4px;flex:none}.prd-node-head h3{font-size:13px;margin:0!important;line-height:1.2;white-space:normal;letter-spacing:-.02em}.prd-kind{font-size:9px;white-space:nowrap;margin-left:auto;color:#55677b;flex:none;letter-spacing:.01em}
+.prd-screen{padding:11px 12px}.prd-screen .prd-node-head{margin-bottom:8px}.prd-screen .prd-node-head h3{font-size:17px}.prd-main-inner{display:grid;grid-template-columns:202px minmax(0,1fr);gap:11px;align-items:start}
+.prd-main-inner aside{padding-top:3px}.prd-main-inner aside>p{font-size:11px;color:#53677b;line-height:1.55;margin:2px 0 13px}.prd-main-inner aside>div{border-top:1px solid #e6edf2;padding:5px 0 6px;font-size:10px;display:flex;gap:4px;flex-wrap:wrap;justify-content:space-between}
+.prd-main-inner aside>div strong{color:#344a60;font-size:10px}.prd-main-inner aside>div span{color:#637583;font-size:9px}
+.prd-preview{height:302px;border:1px solid #dde4eb;border-radius:13px;overflow:hidden;position:relative;padding:6px;background:linear-gradient(164deg,#fbfcfe,#f7f9fb)}
+.prd-device-line{width:22px;height:3px;background:#dfe5ec;border-radius:5px;position:absolute;top:5px;left:calc(50% - 11px)}.prd-preview-body{padding:5px 3px 11px;max-height:271px;overflow:hidden;mask-image:linear-gradient(black 95%,transparent 100%)} 
+.prd-preview .head{margin:1px 0 4px;gap:4px}.prd-preview .head h2{font-size:25px}.prd-preview .head .pill,.prd-preview .head .seg button{min-height:23px;padding:2px 5px;font-size:9px}
+.prd-preview .subtitle{font-size:9px;margin:0 0 5px}.prd-preview .section{margin-top:8px}.prd-preview .section-top{margin-bottom:4px}.prd-preview .section-title{font-size:10px}
+.prd-preview .plan-deck{--peek-step:5px;--deck-radius:8px}.prd-preview .deck-face .drop-card{min-height:0;padding:6px}.prd-preview .drop-top{margin:0 0 3px}.prd-preview .drop-date{font-size:8px}.prd-preview .drop-time-main{font-size:24px}.prd-preview .drop-index{font-size:7px}.prd-preview .drop-shop{font-size:8px}
+.prd-preview .drop-platform,.prd-preview .platform-mark{font-size:6px}.prd-preview .platform-mark{width:9px;height:9px}.prd-preview .drop-content{margin-top:4px}.prd-preview .drop-card .drop-product{font-size:11px}.prd-preview .drop-footer{margin-top:3px;min-height:19px}.prd-preview .drop-action{min-height:18px;font-size:7px;padding:2px 4px}
+.prd-preview .arrival-list{gap:5px}.prd-preview .arrival-head{min-height:17px;margin-bottom:2px}.prd-preview .arrival-head strong,.prd-preview .arrival-tier>header strong{font-size:10px}.prd-preview .arrival-count,.prd-preview .arrival-date,.prd-preview .pills-note,.prd-preview .arrival-tier>header span{font-size:7px}.prd-preview .arrival-card{min-height:40px;border-radius:6px;padding:3px 2px;gap:2px}.prd-preview .arrival-shop,.prd-preview .parcel-mark{font-size:6px}.prd-preview .arrival-card strong{font-size:12px}.prd-preview .arrival-tier{padding-top:4px}
+.prd-preview .filters{gap:3px;margin-bottom:5px}.prd-preview .filter{min-height:22px;font-size:8px;padding:2px 6px}.prd-preview .order-card{padding:7px;border-radius:9px;margin-bottom:4px}.prd-preview .order-card h3{font-size:14px;margin:1px}.prd-preview .order-card .tag,.prd-preview .order-kicker,.prd-preview .order-codes,.prd-preview .order-products,.prd-preview .meta-row,.prd-preview .order-products li small{font-size:8px}.prd-preview .order-card .tag{padding:2px 3px}
+.prd-preview .order-card .remaining{font-size:10px;margin:4px 0}.prd-preview .bar{margin:5px 0}.prd-preview .card-actions{margin-top:3px}.prd-preview .order-card .btn,.prd-preview .order-card .link{min-height:22px;padding:3px;font-size:8px}
+.prd-preview .stock-summary{font-size:9px;padding:1px 0 4px;margin-bottom:6px}.prd-preview .stock-summary strong{font-size:24px}.prd-preview .stock-grid{gap:3px}.prd-preview .stock-tile{gap:2px;border-radius:7px;padding:5px}.prd-preview .stock-tile-name{font-size:8px}.prd-preview .stock-tile-sub,.prd-preview .stock-tile-qty small,.prd-preview .gesture{font-size:7px}.prd-preview .stock-tile-qty{font-size:15px}
+.prd-mini-dock{position:absolute;bottom:5px;left:10px;right:10px;display:grid;grid-template-columns:repeat(3,1fr);padding:2px;border:1px solid #e2e6eb;border-radius:99px;background:white;color:#526476;text-align:center;font-size:8px}.prd-mini-dock span{padding:4px 0;border-radius:99px}.prd-mini-dock .active{background:#e9eff5;color:#315f80;font-weight:750}
+.prd-small{padding:9px}.prd-wireframe{padding:7px;border:1px solid #e5ebf1;border-radius:8px;background:linear-gradient(155deg,#fbfcfe,#f5f7fa);min-width:0}
+.prd-note{font-size:10px;line-height:1.47;color:#53677b;margin:6px 1px 0}
+.prd-field{min-width:0;display:grid;gap:1px;padding:3px 0;border-bottom:1px solid #e5eaf0;font-size:10px;line-height:1.17}.prd-field span{font-size:8px;color:#526477}.prd-field strong{font-weight:690;color:#273b50;overflow-wrap:anywhere}.prd-field .prd-quiet{color:#4d6278;font-weight:600}
+.prd-mini-actions{display:flex;gap:4px;justify-content:flex-end;margin-top:5px}.prd-mini-btn{border-radius:99px;background:#edf2f6;padding:3px 6px;font-weight:700;color:#47627a;font-size:8px;white-space:nowrap}.prd-mini-btn.strong{background:#dfeaf4;color:#284d6d}
+.prd-paper-event{background:#edf3f9;border:1px solid #e6edf5;border-radius:6px;padding:5px 6px;color:#3b5d78}.prd-paper-event strong{font-size:10px;display:block}.prd-paper-event p{font-size:8px}.prd-order-name{font:700 14px/1.1 "Songti SC","Noto Serif CJK SC",serif;margin:0;color:#23394e}
+.prd-world-heading{position:absolute;z-index:2;border-top:1px solid #d9e2eb;padding:9px 0 0;display:flex;justify-content:space-between;align-items:start}
+.prd-world-heading small{color:#536f89;font-size:10px;font-weight:760;letter-spacing:.1em}.prd-world-heading h2{font-size:29px;margin:1px 0 3px}.prd-world-heading p{font-size:11px;color:#566a7d}
+.prd-legend{display:flex;gap:12px;margin-right:170px;color:#4d6178;font-size:10px;background:#f4f7fb;padding:4px 7px;border-radius:5px}
+.prd-legend span{display:inline-flex;gap:4px;align-items:center;white-space:nowrap}.prd-legend i{width:15px;border-top:2px solid #607d98}.prd-legend span:nth-child(2) i{border-top:2px dashed #a16e48}.prd-legend span:nth-child(3) i{border-top:2px dotted #7a6a98}
+.prd-entity{border-color:#e3deeb;box-shadow:0 2px 6px #45395410}.prd-entity .prd-code{background:#f3eff9;color:#675380;border-color:#ece4f3}
+.prd-fields{display:grid;gap:3px;font-size:10.5px;margin:0}.prd-fields>div{display:grid;grid-template-columns:64px 1fr;gap:3px;padding-bottom:3px;border-bottom:1px solid #eff0f4;line-height:1.3}.prd-fields dt{color:#526578}.prd-fields dd{margin:0;font-weight:650;color:#394b60}
+.prd-state .prd-wireframe{padding:6px 8px}.prd-state .prd-field{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:5px 0}.prd-state .prd-field span{font-size:9px;white-space:nowrap}.prd-state .prd-note{margin-top:8px}
+.prd-wires{position:absolute;z-index:1;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.prd-wires g path{fill:none;stroke:#607d98;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}.prd-wires text{fill:#405e7b;font-size:10px;font-weight:680;text-anchor:middle;stroke:#f6f8fa;stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
+.prd-wires .write path{stroke:#a16e48;stroke-dasharray:5 3}.prd-wires .write text{fill:#825635}.prd-wires .data path{stroke:#7a6a98;stroke-dasharray:2 3}.prd-wires .data text{fill:#63547f}
+@media(max-width:720px){.prd-document{padding:0 12px 14px}.prd-top{min-height:47px}.prd-cover{padding:20px 0 15px}.prd-cover p{max-width:35em;font-size:12px}.prd-bar{flex-wrap:wrap;padding:7px 0;gap:6px}.prd-controls{justify-content:flex-end}.prd-index button,.prd-controls button{min-height:31px;font-size:10px;padding:3px 6px}.prd-viewport{border-radius:11px}.prd-footer{font-size:9px}}
 </style>
 </head>
 <body>
-<main class="overview" id="overview" aria-labelledby="board-title">
+<main class="prd-document" id="prd-document">
+ <header class="prd-top"><a class="prd-wordmark" href="#prd-document"><span aria-hidden="true">✳︎</span> 手作甜品</a><span>产品设计稿 <i></i> 交互 PRD</span></header>
+ <header class="prd-cover">
+   <div class="prd-kicker">PRODUCT MAP <span>/</span> 页面、路由与实体</div>
+   <h1>手作甜品<span>交互画布</span></h1>
+   <p>开团、追单、入柜。主屏、分支、弹层和关键状态全部展开，沿线即可看清入口、去向和数据变化。</p>
+ </header>
+ <div class="prd-bar">
+  <nav class="prd-index" aria-label="定位画布区域"><button type="button" data-prd-jump="0">01 页面与路由</button><button type="button" data-prd-jump="1088">02 实体与写入</button><button type="button" data-prd-jump="1640">03 状态与边界</button></nav>
+  <div class="prd-controls" aria-label="画布缩放"><button type="button" id="prd-minus" aria-label="缩小画布">−</button><output id="prd-zoom">100%</output><button type="button" id="prd-plus" aria-label="放大画布">+</button><button type="button" id="prd-fit">适应宽度</button></div>
+ </div>
+ <div class="prd-viewport" id="prd-viewport" tabindex="0" aria-label="全量交互画布，可横向滚动">
+  <div class="prd-plane" id="prd-plane"><div class="prd-world" id="prd-world" aria-label="页面及实体关系图"></div></div>
+ </div>
+ <footer class="prd-footer"><span>手作甜品 · 需求与交互画布</span><span>画布只展示示例，不会写入记录或发送提醒</span></footer>
+</main>
+<main class="overview" id="overview" hidden aria-labelledby="board-title">
  <header class="board-head"><div class="board-brand"><span aria-hidden="true">✳︎</span> 手作甜品</div><button type="button" class="link" id="personal">打开我的记录 <span aria-hidden="true">↗</span></button></header>
  <div class="board-hero">
   <p class="eyebrow">交互原型 <span aria-hidden="true">/</span> 03 个主界面</p>
@@ -1035,6 +1100,170 @@ $('showcase').addEventListener('scroll',()=>{
  const tile=[...list.children].sort((a,b)=>Math.abs(a.getBoundingClientRect().left-left)-Math.abs(b.getBoundingClientRect().left-left))[0];
  if(tile)setPeek(tile.dataset.tile,false);
 },{passive:true});
-snapshot();setPeek('plan',false);boardStartLabel();persist();render();
+if(new URLSearchParams(location.search).get('view')==='app'){
+ $('prd-document').hidden=true;$('overview').hidden=false;
+ snapshot();setPeek('plan',false);boardStartLabel();persist();render();
+}else{
+const prdCanvas=(()=>{
+ const W=1340,H=1974;
+ const pane=$('prd-viewport'), plane=$('prd-plane'), world=$('prd-world');
+ const box=(x,y,w,h)=>`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+ const from=(id,x,y,w,h,html,cls='')=>`<section id="${id}" class="prd-node ${cls}" style="${box(x,y,w,h)}">${html}</section>`;
+ const label=(code,kind,title)=>`<header class="prd-node-head"><span class="prd-code">${code}</span><h3>${title}</h3><span class="prd-kind">${kind}</span></header>`;
+ const note=(s)=>'<p class="prd-note">'+s+'</p>';
+ const field=(a,v,soft=false)=>`<div class="prd-field"><span>${a}</span><strong${soft?' class="prd-quiet"':''}>${v}</strong></div>`;
+ const chip=(s,primary=false)=>`<span class="prd-mini-btn${primary?' strong':''}">${s}</span>`;
+ const buttons=(...xs)=>'<div class="prd-mini-actions">'+xs.join('')+'</div>';
+ const mini=(s)=>'<div class="prd-wireframe">'+s+'</div>';
+ const pill=(s)=>'<em class="prd-pill">'+s+'</em>';
+ const small=(id, x,y,title,kind,content,caption)=>from(id,x,y,193,248,label(id,kind,title)+mini(content)+note(caption),'prd-small');
+ const call=(id,x,y,title,content,caption)=>small(id,x,y,title,'状态',content,caption);
+ const inApp=(page,html)=>'<div class="prd-preview" inert aria-hidden="true"><div class="prd-device-line"></div><div class="prd-preview-body">'+html+'</div><div class="prd-mini-dock">'+['plan','order','fridge'].map((k,i)=>'<span '+(page===k?'class="active"':'')+'>'+['计划','订单','冰箱'][i]+'</span>').join('')+'</div></div>';
+ function realScreens(){
+  const old={state,expanded,mode,view,orderView,typeFilter,shopFilter,deckActive};
+  state=seeded();expanded=new Set();mode='type';view='stock';orderView='pending';typeFilter='';shopFilter='';deckActive='';
+  // Use one known batch as the representative first order. The other pages keep the same seeded state.
+  const all=state.batches, featured=get(all,'batch');
+  const plans=paintPlan();state.batches=[featured];const orders=paintOrders();state.batches=all;
+  const stock=paintFridge();({state,expanded,mode,view,orderView,typeFilter,shopFilter,deckActive}=old);
+  return {plans,orders,stock};
+ }
+ const views=realScreens();
+ const cover=(name,n,descriptor,x,html,labels)=>from(n,x,82,354,364,label(n,'主页面',name)+`<div class="prd-main-inner"><div>${inApp(n==='P00'?'plan':n==='O00'?'order':'fridge',html)}</div><aside><p>${descriptor}</p>${labels.map(([a,b])=>'<div><strong>'+a+'</strong><span>'+b+'</span></div>').join('')}</aside></div>`,'prd-screen');
+ const lanes=[
+  [18,'01','计划','决定什么时候买','plan'],
+  [460,'02','订单','跟进哪批还没到','order'],
+  [902,'03','冰箱','盘点现在还有什么','fridge']
+ ];
+ const laneHTML=lanes.map(([x,no,title,sub,cls])=>`<div class="prd-lane ${cls}" style="${box(x,16,420,1070)}" aria-hidden="true"><div><span>${no}</span><strong>${title}</strong><small>${sub}</small></div></div>`).join('');
+ const main=[
+ cover('接下来','P00','时间置顶，待收按日期聚合。',51,views.plans,[['记开团／编辑','→ P01'],['提醒我','→ P02'],['买到了','→ O01'],['点到货卡','→ O02']]),
+ cover('待收货','O00','订单是批次，待收／全部是同一页的两种视图。',493,views.orders,[['记待收','→ O01'],['明细','→ O02'],['订单信息','→ O03'],['确认到货','→ O04']]),
+ cover('冰箱','F00','默认按品类汇总；也可按店铺查看。',935,views.stock,[['点分类卡','→ F01'],['向左滑／页签','→ F02'],['分类汇总','每行 3 张']])
+ ].join('');
+ const rows=[
+  small('P01',31,527,'新增／编辑开团','表单',
+   field('开团时间','12月02日 20:00:00')+field('店铺／渠道','又见山海 · 微店')+field('商品／品类','酸种贝果 · 贝果')+field('更多','预算／原链接／备注',true)+buttons(chip('保存计划',true)),
+   '两个入口复用同一张表单；允许先不填开团时间。'),
+  small('P02',231,527,'添加到日历','弹层',
+    '<div class="prd-paper-event"><strong>酸种贝果开团</strong><p>2026.12.02 · 20:00:00</p></div>'+buttons(chip('下载 .ics',true))+field('另一入口','Google 日历 ↗',true),
+    '导出的事件带提前 10 分钟提醒。'),
+  small('O01',473,527,'记待收','表单',
+   field('店铺／预计到货','又见山海 · 12月04日')+field('商品','海盐碱水结 ×3 / 贝果 ×2')+field('口味','番茄 ×1／牛肉 ×1',true)+field('平台与物流','可在更多里补填',true)+buttons(chip('保存待收',true)),
+   '从开团进入时预填店、渠道和商品，也能直接记单。'),
+  small('O02',673,527,'订单详情','页面',
+   '<h4 class="prd-order-name">又见山海</h4>'+field('待收','碱水 ×1 · 已收 4 / 5')+field('渠道／快递','微店 · 顺丰')+field('商品','碱水／番茄贝果／牛肉贝果')+buttons(chip('订单信息'),chip('确认到货',true)),
+   '预计到货卡直达这一单，返回时保留原浏览位置。'),
+  small('F01',915,527,'品类／店铺明细','展开',
+   '<div class="prd-paper-event"><strong>贝果 · 2 个</strong><p>按品类 / 按店家</p></div>'+field('番茄贝果','1 个　−1')+field('牛肉贝果','1 个　−1')+buttons(chip('来源订单')),
+   '汇总不扣库存；−1 只对具体商品生效。'),
+  small('F02',1115,527,'变动记录','子视图',
+   field('12月02日','又见山海')+field('到货入库','碱水 +2／贝果 +2')+field('吃掉一个','番茄贝果 −1')+field('可筛选','按店铺／品类',true),
+   '冰箱左滑进入；右滑或点页签回库存。'),
+  small('P03',31,826,'常用资料','弹层',
+   field('管理','店铺／甜品品类')+field('当前名称','又见山海')+field('改名／合并','新名称填写处',true)+buttons(chip('保存修改',true)),
+   '录入自动积累；改名或合并同步相关记录。'),
+  small('P04',231,826,'日历事件确认','外部',
+   '<div class="prd-paper-event"><strong>开团提醒</strong><p>开团前 10 分钟 · .ics</p></div>'+field('事件内容','店铺／商品／渠道')+buttons(chip('在日历中保存',true)),
+   '保存发生在日历 App；不自动写入原型或账户。'),
+  small('O03',473,826,'编辑订单信息','弹层',
+   field('预计到货','12月04日')+field('平台／订单号','微店 · DEMO-O025')+field('快递／运单','顺丰 · DEMO-P025')+field('发货日期','更多（可选）',true)+buttons(chip('保存订单信息',true)),
+   '可改日期、购买平台和物流，不改变库存。'),
+  small('O04',673,826,'确认本次到货','弹层',
+   field('实际到货日','12月02日')+field('碱水结  待收 3','实收 2')+field('番茄／牛肉贝果','各实收 1')+buttons(chip('确认入库',true)),
+   '没到的填 0；实收进冰箱，余量留在订单。'),
+  small('F03',915,826,'库存来源订单','弹层',
+   field('商品','酸种贝果 · 牛肉')+field('来源','又见山海 / DEMO-O025')+field('同品项多来源','按各笔订单列出库存',true)+buttons(chip('完成')),
+   '从商品回看原订单；同源单详情在弹层内。'),
+  call('F04',1115,826,'扣减与撤销',
+   '<div class="prd-paper-event"><strong>贝果 2 → 1</strong><p>已吃掉番茄贝果 1 个</p></div>'+buttons(chip('撤销',true))+field('订单待收','碱水仍待收 1 个'),
+   '扣减或撤销都进入变动记录，不回写待收。')
+ ].join('');
+ const entity=(id,x,y,w,title,lines)=>from(id,x,y,w,137,label(id,'标识／字段',title)+'<dl class="prd-fields">'+lines.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>','prd-entity');
+ const models=[
+  entity('E01',26,1220,230,'开团计划',[['标识','Plan.id'],['显示','开团时间、商家、渠道'],['采购','商品、品类、预算（可选）']]),
+  entity('E02',354,1220,246,'待收订单',[['标识','Order.id，Plan.id 可空'],['跟进','商家、平台、订单号'],['物流','快递、运单、预计到货']]),
+  entity('E03',698,1220,246,'订单商品',[['标识','Item.id，归属订单'],['内容','商品名、品类、选填口味'],['数量','购买数、累计实收数']]),
+  entity('E04',1040,1220,274,'库存变动',[['关联','订单 ID 和商品 ID'],['记录','数量增减、实际日期、类型'],['类型','入库、吃掉、撤销扣减']]),
+  entity('E05',26,1447,476,'常用店铺与品类',[['提供给','P01 新增／编辑开团 · O01 记待收 · F00 库存汇总'],['维护','保存时积累，P03 改名或合并'],['边界','渠道是枚举；口味不是单独的字典']]),
+  entity('E06',828,1447,486,'库存汇总视图',[['显示','以品类或店铺呈现当前库存'],['怎么算','相同商品归组，对库存变动增减求和'],['明细','商品回溯到订单商品；不重复建库存数据']])
+ ].join('');
+ const stateNodes=[
+  from('S01',26,1744,400,182,label('S01','计划','开团状态')+mini(field('未公布','可补开团时间')+field('即将开团','主卡支持上下换卡')+field('已开团','24 小时内仍放计划；更早归档'))+note('保存待收后，该计划不再占近期计划位置。'),'prd-small prd-state'),
+  from('S02',470,1744,400,182,label('S02','订单','实收与待收')+mini(field('下单','买 5：碱水 3、贝果 2')+field('首次收货','收 4：碱水 2、贝果 2；还差碱水 1')+field('后续补收','实收达到购买数后显示已收齐'))+note('预计到货按今天／7 日内／更远；逾期或待定单独归组。'),'prd-small prd-state'),
+  from('S03',914,1744,400,182,label('S03','冰箱','库存数与事件')+mini(field('确认入库','本批冰箱 +4')+field('吃掉番茄贝果','本批冰箱 4 → 3，待收仍为 1')+field('撤销','追加 +1 事件，不删除原扣减'))+note('只有实际收货才入库；改计划或改物流都不动库存。'),'prd-small prd-state')
+ ].join('');
+ const routes=[
+  ['P00','O00','M405 160 H493','底栏切换',449,160,'route'],
+  ['O00','F00','M847 160 H935','底栏切换',891,160,'route'],
+  ['P00','P01','M119 446 V527','记开团／编辑',119,465,'route'],
+  ['P00','P02','M326 446 V527','提醒我',326,465,'route'],
+  ['P00','O01','M404 422 H440 V468 H507 V527','买到了',462,468,'route'],
+  ['P00','O02','M404 441 H451 V501 H718 V527','点到货卡',623,501,'route'],
+  ['P00','P03','M51 315 H23 V937 H31','常用资料',89,796,'route'],
+  ['P02','P04','M327 775 V826','添加到日历',327,792,'route'],
+  ['O00','O01','M580 446 V527','记待收',580,464,'route'],
+  ['O00','O02','M786 446 V527','看明细',799,464,'route'],
+  ['O02','O03','M710 775 V792 H573 V826','订单信息',625,792,'route'],
+  ['O02','O04','M780 775 V826','确认到货',780,800,'route'],
+  ['O00','O03','M493 355 H462 V922 H473','可从列表编辑',528,808,'route'],
+  ['O00','O04','M847 397 H882 V925 H866','列表可直接确认',804,804,'route'],
+  ['F00','F01','M1008 446 V527','点分类',1008,477,'route'],
+  ['F00','F02','M1204 446 V527','左滑／页签',1204,477,'route'],
+  ['F01','F03','M1008 775 V826','查来源',1008,795,'route'],
+  ['F01','F04','M1055 775 V792 H1210 V826','−1 或撤销',1138,792,'route'],
+  ['F04','F02','M1281 826 V775','追加记录',1266,800,'write'],
+  ['O04','E04','M770 1074 V1090 H1182 V1220','确认后记入库事件',1030,1090,'write'],
+  ['F04','E04','M1258 1074 V1145 H1264 V1220','扣减／撤销写事件',1196,1126,'write'],
+  ['E01','E02','M256 1276 H354','可关联 0..1',305,1260,'data'],
+  ['E02','E03','M600 1276 H698','包含 1..N',649,1260,'data'],
+  ['E03','E04','M944 1276 H1040','产生 0..N',992,1260,'data'],
+  ['E04','E06','M1166 1357 V1447','按增减汇总',1166,1402,'data'],
+  ['E05','E01','M140 1447 V1357','提供店铺／品类',140,1400,'data'],
+  ['E05','E03','M502 1494 H755 V1357','提供可复用分类',657,1494,'data'],
+  ['O04','E03','M720 1074 V1220','更新累计实收',720,1162,'write'],
+  ['S01','S02','M426 1833 H470','保存待收',448,1817,'data'],
+  ['S02','S03','M870 1833 H914','确认入库',892,1817,'write']
+ ];
+ const defs=['route','write','data'].map((kind,i)=>`<marker id="prd-arrow-${kind}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="${['#607d98','#a16e48','#7a6a98'][i]}" d="M0 0 10 5 0 10z"/></marker>`).join('');
+ const wires='<svg class="prd-wires" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><defs>'+defs+'</defs>'+routes.map(([a,b,d,t,x,y,k])=>`<g class="${k}" data-from="${a}" data-to="${b}"><path d="${d}" marker-end="url(#prd-arrow-${k})"/><text x="${x}" y="${y-3}">${t}</text></g>`).join('')+'</svg>';
+ const legend='<div class="prd-legend"><span><i></i>页面跳转</span><span><i></i>写入数据</span><span><i></i>实体关系</span></div>';
+ const modelHead=`<header class="prd-world-heading" style="${box(26,1100,1288,72)}"><div><small>02 / DATA MAP</small><h2>实体与写入</h2><p>计划、订单、商品和库存之间按 ID 关联。原型保存在当前浏览器。</p></div>${legend}</header>`;
+ const stateHead=`<header class="prd-world-heading" style="${box(26,1649,1288,68)}"><div><small>03 / STATE RULES</small><h2>状态与边界</h2><p>用又见山海的一笔分批到货，核对每一步到底改哪一个数字。</p></div></header>`;
+ world.innerHTML=laneHTML+wires+main+rows+modelHead+models+stateHead+stateNodes;
+ // Cloned product controls are strictly illustrative; strip duplicate IDs and references.
+ world.querySelectorAll('.prd-preview [id]').forEach(el=>el.removeAttribute('id'));
+ world.querySelectorAll('.prd-preview [aria-controls]').forEach(el=>el.removeAttribute('aria-controls'));
+ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let scale=1, manual=false;
+ function fit(){const cols=pane.clientWidth<720?442:W;return Math.min(1,Math.max(.46,(pane.clientWidth-2)/cols));}
+ function setZoom(s,chosen=false){
+  const x=pane.scrollLeft/scale;
+  scale=Math.max(.18,Math.min(1.22,s));if(chosen)manual=true;
+  world.style.setProperty('--prd-scale',scale);world.style.width=W+'px';world.style.height=H+'px';
+  plane.style.width=Math.ceil(W*scale)+'px';plane.style.height=Math.ceil(H*scale)+'px';
+  $('prd-zoom').textContent=Math.round(scale*100)+'%';pane.scrollLeft=x*scale;
+ }
+ $('prd-minus').onclick=()=>setZoom(scale-.13,true);
+ $('prd-plus').onclick=()=>setZoom(scale+.13,true);
+ $('prd-fit').onclick=()=>{const s=Math.min(1,(pane.clientWidth-2)/W);setZoom(s,true);pane.scrollLeft=0;};
+ document.querySelectorAll('[data-prd-jump]').forEach(b=>b.onclick=()=>{
+  const top=pane.getBoundingClientRect().top+scrollY+Number(b.dataset.prdJump)*scale-15;
+  window.scrollTo({top,behavior:reduced()?'instant':'smooth'});
+ });
+ let pan=null;
+ pane.addEventListener('pointerdown',e=>{
+   if(e.pointerType!=='mouse'||e.button!==0||(!e.altKey&&e.target.closest('.prd-node,.prd-world-heading')))return;
+   pane.setPointerCapture(e.pointerId);pan={id:e.pointerId,x:e.clientX,y:e.clientY,left:pane.scrollLeft,top:scrollY};pane.classList.add('panning');
+ });
+ pane.addEventListener('pointermove',e=>{if(pan&&pan.id===e.pointerId){pane.scrollLeft=pan.left+pan.x-e.clientX;window.scrollTo(0,pan.top+pan.y-e.clientY);}});
+ function stopPan(){pan=null;pane.classList.remove('panning');}
+ pane.addEventListener('pointerup',stopPan);pane.addEventListener('pointercancel',stopPan);
+ new ResizeObserver(()=>{if(!manual&&pane.clientWidth)setZoom(fit());}).observe(pane);
+ setZoom(fit());
+ return {routes};
+})();
+}
+
 </script>
 </body></html>
