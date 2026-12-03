@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="2 型糖尿病随访全合成数据，在线预览并下载 Excel。">
+<title>科研数据样本库 · 糖尿病随访</title>
+<style>
+:root{color-scheme:light;--text:#172a41;--muted:#52647a;--line:#dfe7f1;--blue:#194daa;--pale:#edf4ff;--page:#f5f7fb;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--text);font:14px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}button,input,select{font:inherit;color:inherit}a{color:inherit}
+main{width:min(1300px,100% - 64px);margin:auto;padding:36px 0 30px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:22px}.mark{width:31px;height:31px;border:1px solid #cfdff7;background:#e9f1ff;border-radius:9px;display:grid;place-items:center;color:var(--blue)}.brand small{color:var(--muted);font-weight:500;margin-left:auto}
+.hero{background:linear-gradient(115deg,#fff 20%,#f0f6ff 100%);border:1px solid var(--line);border-radius:20px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:26px}
+.tag{display:inline-block;background:#e6efff;color:#244e99;border-radius:30px;padding:3px 11px;font-size:12px;font-weight:650}
+h1{margin:8px 0 3px;font-size:clamp(27px,4vw,38px);line-height:1.3;letter-spacing:-.04em}p{margin:0}.sub,.subtle{color:var(--muted)}.cta{text-align:right;flex-shrink:0}.download{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;background:#2156b3;color:#fff;padding:10px 16px;text-decoration:none;font-weight:700}.download:hover{background:#194993}.cta small{margin-top:5px;display:block;color:var(--muted)}
+.metrics{display:flex;flex-wrap:wrap;gap:8px 23px;margin-top:18px;color:var(--muted);font-size:13px}.metrics b{color:var(--text);font-variant-numeric:tabular-nums}
+.panel{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 18px #1d3c7010}
+.tabs,.filters,.pager{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 16px}.tabs{border-bottom:1px solid var(--line)}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px 11px}button:hover:enabled{background:#eef4fd}button:disabled{cursor:default;opacity:.44}.tab{border-color:transparent;font-weight:600}.tab[aria-pressed=true]{background:var(--pale);color:var(--blue);border-color:#e0eaff}
+input,select{padding:7px 10px;min-width:0;border:1px solid var(--line);border-radius:8px;background:#fff}input{width:min(250px,100%)}.view-note{margin-left:auto;font-size:12px;color:var(--muted)}[hidden]{display:none!important}
+.scroll{overflow:auto;max-height:520px;scrollbar-gutter:stable;border-block:1px solid var(--line)}table{border-collapse:separate;border-spacing:0;min-width:100%;text-align:left;font-size:13px}td,th{padding:8px 13px;white-space:nowrap;border-bottom:1px solid #edf1f7}th{position:sticky;top:0;z-index:2;background:#f1f5fa;font-weight:650;color:#2e496b}td:first-child,th:first-child{position:sticky;left:0;background:#f8faff;box-shadow:1px 0 #e1e9f4}th:first-child{z-index:3;background:#edf3fb}td.num{text-align:right;font-variant-numeric:tabular-nums}td.missing{color:#64778c;text-align:center}tbody tr:hover td{background:#f0f6ff}td.explain{white-space:normal;min-width:240px}td.empty{text-align:center;position:static}
+.pager{justify-content:space-between;color:var(--muted);font-size:13px}.pager div{display:flex;align-items:center;gap:8px}.tips{padding:15px 0 0}.tips summary{font-weight:650;cursor:pointer}.tips dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;color:var(--muted);margin:8px 0}.tips dd{margin:0}.tips dt{color:var(--text);font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.scroll:focus-visible,summary:focus-visible{outline:2px solid #285dcb;outline-offset:2px}
+@media(max-width:680px){main{width:calc(100% - 28px);padding-top:18px}.hero{padding:19px;align-items:flex-start;flex-direction:column;gap:15px}.cta{text-align:left}.brand{margin-bottom:14px}.metrics{gap:4px 12px;margin-top:10px}.tabs,.filters,.pager{padding:9px}.tab{font-size:12px;padding:5px 7px}.view-note{margin-left:0;width:100%}.tips dl{grid-template-columns:1fr;gap:2px}.tips dd{margin-bottom:8px}}
+</style>
+<main>
+<header class="brand"><span class="mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="14" height="14" rx="3"/><path d="M3 8h14M3 12h14M8 8v9"/></svg></span> 科研数据样本库 <small>数据预览 / 01</small></header>
+<section class="hero">
+  <div><span class="tag">全合成 · 不含真实病例</span><h1>2 型糖尿病随访样本</h1><p class="sub">从患者基线到多次就诊，含用药、实验室检验和缺失记录。</p><div class="metrics" id="metrics" aria-live="polite"></div></div>
+  <div class="cta"><a class="download" href="./clinical-research-synthetic.xlsx" download><span aria-hidden="true">↓</span> 下载完整 Excel</a><small>.xlsx · 4 张工作表 · 不受页面筛选影响</small></div>
+</section>
+<section class="panel" aria-label="数据表预览">
+  <div class="tabs" aria-label="工作表"><button type="button" class="tab" data-view="baseline">患者基线</button><button type="button" class="tab" data-view="visits">就诊明细</button><button type="button" class="tab" data-view="dictionary">字段字典</button><button type="button" class="tab" data-view="guide">试用说明</button></div>
+  <div class="filters">
+    <input id="search" type="search" aria-label="搜索当前表" placeholder="搜索患者 ID、中心或药品">
+    <select id="site" aria-label="研究中心筛选"><option value="">全部中心</option></select>
+    <select id="phase" aria-label="就诊类型筛选"><option value="">全部就诊</option><option>基线</option><option>常规随访</option><option>加诊</option></select>
+    <button id="reset" type="button">清除</button>
+    <span id="note" class="view-note"></span>
+  </div>
+  <div class="scroll" tabindex="0" aria-label="数据表格，可横向滚动"><table><thead></thead><tbody></tbody></table></div>
+  <div class="pager"><span id="count" role="status">正在加载样本…</span><div><button id="prev" type="button" disabled>上一页</button><span id="pages"></span><button id="next" type="button" disabled>下一页</button></div></div>
+</section>
+<details class="tips"><summary>SPSS 试用顺序</summary><dl><dt>频数分析</dt><dd>用 baseline 按性别或中心统计患者人数。</dd><dt>描述统计与分类汇总</dt><dd>看 HbA1c 的有效样本数、均值及四分位数，再按中心或基线用药分组。</dd><dt>正态性与分布</dt><dd>在 baseline 对比收缩压和甘油三酯，查看 Shapiro–Wilk、直方图和 Q–Q 图。</dd><dt>多次就诊</dt><dd>visits 以就诊为单位。做患者层分析先用 baseline；做配对比较时按患者 ID 匹配。</dd></dl></details>
+<noscript><p>预览需要 JavaScript。也可以直接点击上方的 Excel 下载链接。</p></noscript>
+</main>
+<script>
+const q=s=>document.querySelector(s), tabs=[...document.querySelectorAll('.tab')], inputs=['#search','#site','#phase'].map(q);
+const PAGE=20;let views={}, active='baseline', page=0;
+const setText=(node,value)=>node.textContent=value;
+const br=()=>q('.scroll').scrollTo({top:0,left:0});
+function render(){
+ const view=views[active], cols=view.cols, index=k=>cols.findIndex(c=>c.k===k), site=index('site'), phase=index('visit_type');
+ const [search,siteInput,phaseInput]=inputs, key=search.value.trim().toLowerCase();
+ const found=view.rows.filter(r=>(!siteInput.value||r[site]===siteInput.value)&&(!phaseInput.value||r[phase]===phaseInput.value)&&(!key||r.some(x=>x!==null&&String(x).toLowerCase().includes(key))));
+ const n=Math.ceil(found.length/PAGE);page=Math.min(page,Math.max(0,n-1));
+ const head=q('thead'), body=q('tbody');head.replaceChildren();body.replaceChildren();
+ const hr=head.insertRow();for(const c of cols){const th=document.createElement('th');th.scope='col';setText(th,c.n);if(c.n!==c.k)th.title=c.k;hr.append(th);}
+ for(const row of found.slice(page*PAGE,(page+1)*PAGE)){
+  const tr=body.insertRow();row.forEach((x,j)=>{
+   const c=cols[j],td=tr.insertCell();
+   if(x===null){td.className='missing';td.title='空白：无观测或不适用';setText(td,'—');}
+   else if(['1','2','int'].includes(c.t)){td.className='num';setText(td,c.t==='int'?x:x.toFixed(+c.t));}
+   else {if(c.k==='detail')td.className='explain';setText(td,x);}
+  });
+ }
+ if(!found.length){const td=body.insertRow().insertCell();td.colSpan=cols.length;td.className='empty';setText(td,'没有匹配的记录');}
+ setText(q('#count'),found.length+' / '+view.rows.length+' 条'+(found.length?' · 当前 '+(page*PAGE+1)+'–'+Math.min((page+1)*PAGE,found.length):''));
+ setText(q('#pages'),n?(page+1)+' / '+n:'0 / 0');
+ q('#prev').disabled=page===0;q('#next').disabled=page>=n-1;
+ setText(q('#note'),view.desc);siteInput.hidden=site<0;phaseInput.hidden=phase<0;
+ search.placeholder=site<0?'搜索当前表':phase<0?'搜索患者 ID、性别或中心':'搜索患者 ID、中心或药品';
+}
+function clear(){inputs.forEach(input=>input.value='');page=0}
+function activate(id){active=id;clear();tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.view===id)));render();br()}
+tabs.forEach(t=>t.disabled=true);inputs.forEach(i=>i.disabled=true);q('#reset').disabled=true;
+fetch('./preview-data.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{
+ views=Object.fromEntries(data.views.map(v=>[v.id,v]));
+ for(const s of [...new Set(views.baseline.rows.map(r=>r[3]))].sort())q('#site').add(new Option(s,s));
+ const dateIndex=views.visits.cols.findIndex(c=>c.k==='visit_date'), dates=views.visits.rows.map(r=>r[dateIndex]).sort();
+ const meta=[['患者',views.baseline.rows.length],['就诊记录',views.visits.rows.length],['研究中心',q('#site').options.length-1],['记录范围',dates[0]+' 至 '+dates.at(-1)]];
+ for(const [label,value] of meta){const span=document.createElement('span'),b=document.createElement('b');setText(b,value);span.append(label+' ',b);q('#metrics').append(span);}
+ tabs.forEach(t=>{t.disabled=false;t.onclick=()=>activate(t.dataset.view)});
+ inputs.forEach(i=>{i.disabled=false;i.addEventListener(i.tagName==='INPUT'?'input':'change',()=>{page=0;render();br()})});
+ q('#reset').disabled=false;q('#reset').onclick=()=>{clear();render();br()};
+ q('#next').onclick=()=>{page++;render();br()};q('#prev').onclick=()=>{page--;render();br()};
+ activate('baseline');
+}).catch(()=>setText(q('#count'),'预览暂时无法加载，仍可点击上方下载 Excel。'));
+</script>
+</html>
