@@ -1,0 +1,295 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="使用合成医疗随访数据的交互式统计分析工作台"><title>科研统计工作台</title>
+<style>
+:root{color-scheme:light;--navy:#132b46;--ink:#1b324b;--muted:#52677d;--line:#dee7ef;--soft:#eef4f9;--bg:#f4f7fa;--white:#fff;--blue:#205bae;--tint:#edf4ff;--teal:#176659}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}button,input,select,a{font:inherit}button,select{color:inherit}button{cursor:pointer}a{color:var(--blue)}[hidden]{display:none!important}
+.top{height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 26px;background:white;border-bottom:1px solid var(--line)}.brand,.top-right,.flex{display:flex;align-items:center;gap:10px}.logo{background:linear-gradient(140deg,#2b67b6,#1d4c91);border-radius:10px;width:34px;height:34px;display:grid;place-items:center;color:white}.brand strong{display:block;font-size:15px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.09em}.sample{background:#eaf5f2;color:var(--teal);font-size:11px;font-weight:650;padding:4px 9px;border-radius:99px;white-space:nowrap}.download,.primary{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(145deg,#2764b8,#1b52a1);border:1px solid #225aa8;color:white;font-weight:700;text-decoration:none;padding:8px 12px;border-radius:8px;white-space:nowrap}
+.shell{display:grid;grid-template-columns:233px minmax(0,1fr);max-width:1660px;margin:auto;min-height:calc(100vh - 62px)}aside{padding:18px 13px 24px;border-right:1px solid var(--line);background:#fbfdff}main{padding:22px 25px 42px;min-width:0}.section-label{margin:19px 10px 6px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.07em}.section-label:first-child{margin-top:6px}.navbtn{width:100%;display:flex;align-items:center;text-align:left;gap:9px;background:none;border:1px solid transparent;padding:7px 9px;margin:2px 0;border-radius:8px;color:#344e69}.icon{width:18px;display:inline-flex;text-align:center;justify-content:center;color:#3670ad;font-size:15px}.navbtn:hover{background:#f0f5fa}.navbtn[aria-current=page]{background:#e8f1ff;color:#1c5097;border-color:#d9e8fb;font-weight:700}.hist-list{max-height:230px;overflow:auto}.hist-list button{font-size:12px}.hist-list .navbtn span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.muted{color:var(--muted)}.tiny{font-size:12px}.hist-none{margin-left:10px}
+.crumb{font-size:12px;color:var(--muted);margin:0 0 8px}.hero{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:15px}.hero h1{margin:0;font-size:clamp(23px,3vw,32px);line-height:1.2;letter-spacing:-.03em}.hero p{margin:5px 0 0;color:var(--muted)}.chooser{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:12px;color:var(--muted)}select,input[type=search]{background:#fff;border:1px solid #cad8e5;border-radius:8px;padding:7px 10px;max-width:100%;color:var(--ink)}.card{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px #163b6310;margin-bottom:14px;overflow:hidden}.card-head,.config,.body,.foot{padding:12px 16px}.card-head{border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.card-head h2,.card-head h3{margin:0;font-size:15px}.light{background:#f9fbfd;background:linear-gradient(110deg,#fff 45%,#f4f8fe 100%)}.config{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}.span{grid-column:1/-1}.control-group{min-width:0}.control-group label,.legend{font-size:12px;font-weight:700}.control-group select{display:block;margin-top:5px}.choices{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:7px;padding:3px 8px;background:white;cursor:pointer}.chip:has(input:checked){background:#edf4ff;border-color:#c9def8;color:#184d93}.chip input{accent-color:#225cae;margin:0;width:14px;height:14px}.help{margin:0;color:var(--muted);font-size:12px}.warning{background:#fff7e6;color:#79520a;border:1px solid #e8d5a9;padding:6px 10px;border-radius:8px;margin:0;font-size:12px}.quiet{background:white;border:1px solid #ccd9e6;border-radius:8px;padding:6px 9px;text-decoration:none;color:var(--ink);white-space:nowrap}.quiet:hover{background:#f0f5fb}button:disabled{cursor:default;opacity:.51}.alert{color:#923920;font-size:12px;margin:0}.primary:not(:disabled):hover,.download:hover{filter:brightness(.92)}:focus-visible{outline:2px solid #2869c4;outline-offset:2px}
+.output-title{margin:0;font-size:16px}.meta{display:flex;gap:7px 14px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:12px}.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}.result-grid:empty{display:none}.viz{border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:0;background:#fff}.viz figcaption{font-weight:700;font-size:12px}.viz svg{display:block;width:100%;height:auto}.viz p{margin:2px 0 0}.table-wrap{overflow:auto;max-height:440px}table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;font-size:13px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #edf0f5;padding:8px 12px;white-space:nowrap}th{position:sticky;top:0;background:#eef3f8;z-index:1;color:#335270;font-size:12px}td.num,th.num{text-align:right}tbody tr:nth-child(even){background:#fafcfe}tbody tr:hover{background:#f1f6fd}td.explanation{white-space:normal;min-width:215px}td.colkey{font-family:ui-monospace,monospace;color:#1c579d}td.lack{color:#57748f}.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px}.empty{padding:38px 20px;text-align:center;color:var(--muted)}.scroll-note{padding:10px 16px;border-top:1px solid var(--line)}.link{font-size:12px}.screen-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:850px){.shell{grid-template-columns:182px minmax(0,1fr)}main{padding:16px}.top{padding:0 15px}.hero{align-items:start;flex-direction:column}.result-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.top{height:auto;min-height:62px;padding:7px 12px}.top-right{gap:4px}.sample{display:none}.shell{display:block}aside{padding:7px 10px;border-right:0;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow:auto;white-space:nowrap}.section-label,.hist-list{display:none}.navbtn{width:auto;flex-shrink:0;padding:5px 7px;font-size:12px}.config{grid-template-columns:1fr}.config .primary{justify-self:start}main{padding:13px 11px}.card-head,.config,.body,.foot{padding:9px 11px}.chooser{white-space:normal}.top .download{font-size:12px}.brand strong{font-size:13px}}
+</style></head><body>
+<header class="top"><div class="brand"><span class="logo" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 19h16M6 16v-4m4 4V8m4 8v-6m4 6V5"/></svg></span><div><strong>科研统计工作台</strong><small>RESEARCH STATISTICS LAB</small></div></div><div class="top-right"><span class="sample">全合成数据</span><a class="download" href="./clinical-research-synthetic.xlsx" download>↓ 下载样本 Excel</a></div></header>
+<div class="shell">
+<aside aria-label="工作台导航">
+ <div class="section-label">数据</div>
+ <button class="navbtn" data-mode="data"><span class="icon" aria-hidden="true">▦</span>数据视图</button>
+ <button class="navbtn" data-mode="vars"><span class="icon" aria-hidden="true">≡</span>变量视图</button>
+ <div class="section-label">分析</div>
+ <button class="navbtn" data-mode="freq"><span class="icon" aria-hidden="true">▥</span>频数分析</button>
+ <button class="navbtn" data-mode="desc"><span class="icon" aria-hidden="true">∑</span>描述性统计</button>
+ <button class="navbtn" data-mode="group"><span class="icon" aria-hidden="true">⊞</span>分类汇总</button>
+ <button class="navbtn" data-mode="norm"><span class="icon" aria-hidden="true">∿</span>正态性检验</button>
+ <button class="navbtn" data-mode="dist"><span class="icon" aria-hidden="true">▧</span>数据分布</button>
+ <div class="section-label">本次会话输出</div><div id="history" class="hist-list"></div>
+</aside>
+<main>
+ <p class="crumb">科研样本 / 2 型糖尿病随访 <span id="where"></span></p>
+ <div class="hero"><div><h1 id="title">正态性检验</h1><p id="subtitle">请选择变量，生成统计结果。</p></div><label class="chooser" for="dataset">分析数据 <select id="dataset"><option value="baseline">患者基线</option><option value="visits">就诊明细</option></select></label></div>
+ <p id="status" class="help" role="status">正在加载合成样本…</p>
+ <section id="setup"></section><section id="result"></section>
+ <p class="help">本站是独立原型，只处理内置合成数据，不上传文件。<a class="link" href="./">原始数据预览与下载说明</a></p>
+</main></div>
+<script>
+const NUM=new Set(['int','1','2']), good=x=>x!==null&&x!==undefined&&x!=='';
+const poly=(cs,x)=>cs.reduceRight((a,c)=>a*x+c,0);
+function inv(p){
+ const a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924];
+ const b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857];
+ const c=[-.00778489400243029,-.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878];
+ const d=[.00778469570904146,.32246712907004,2.445134137143,3.75440866190742];
+ if(p<.02425||p>.97575){const q=Math.sqrt(-2*Math.log(Math.min(p,1-p)));return (p<=.5?1:-1)*poly(c.slice().reverse(),q)/poly([1,...d.slice().reverse()],q)}
+ const q=p-.5,s=q*q;return q*poly(a.slice().reverse(),s)/poly([1,...b.slice().reverse()],s);
+}
+function normalUpper(z){
+ const x=Math.abs(z)/Math.SQRT2,t=1/(1+.5*x);
+ const expArg=-x*x-1.26551223+t*poly([1.00002368,.37409196,.09678418,-.18628806,.27886807,-1.13520398,1.48851587,-.82215223,.17087277],t);
+ const tail=.5*t*Math.exp(expArg);
+ return z>=0?tail:1-tail;
+}
+function shapiro(xs){
+ const x=xs.slice().sort((a,b)=>a-b),n=x.length;
+ if(n<3||n>5000||x[0]===x[n-1])return null;
+ const avg=x.reduce((s,v)=>s+v,0)/n;
+ const sd2=x.reduce((s,v)=>s+(v-avg)**2,0);
+ if(n===3){const w=Math.min(1,(x[2]-x[0])**2/(2*sd2));return {w,p:Math.max(0,(6/Math.PI)*(Math.asin(Math.sqrt(w))-Math.PI/3))};}
+ const a=Array.from({length:Math.floor(n/2)},(_,i)=>inv((i+1-.375)/(n+.25)));
+ const ss=2*a.reduce((s,t)=>s+t*t,0), norm=Math.sqrt(ss),r=1/Math.sqrt(n),old0=a[0],old1=a[1];
+ const first=poly([0,.221157,-.147981,-2.07119,4.434685,-2.706056],r)-old0/norm;
+ const second=n>5?poly([0,.042981,-.293762,-1.752461,5.682633,-3.582633],r)-old1/norm:0;
+ const factor=Math.sqrt((ss-2*old0*old0-(n>5?2*old1*old1:0))/(1-2*first*first-2*second*second));
+ a[0]=first;if(n>5)a[1]=second;
+ for(let i=n>5?2:1;i<a.length;i++)a[i]/=-factor;
+ const dot=a.reduce((s,v,i)=>s+v*(x[n-1-i]-x[i]),0);
+ const w=Math.min(1,Math.max(0,dot*dot/sd2)),lw=Math.log1p(-w),ln=Math.log(n);
+ let y=lw,mu,sig;
+ if(n<=11){const gamma=poly([-2.273,.459],n);if(y>=gamma)return {w,p:0};y=-Math.log(gamma-y);mu=poly([.544,-.39978,.025054,-.0006714],n);sig=Math.exp(poly([1.3822,-.77857,.062767,-.0020322],n));}
+ else{mu=poly([-1.5861,-.31082,-.083751,.0038915],ln);sig=Math.exp(poly([-.4803,-.082676,.0030302],ln));}
+ return {w,p:Math.max(0,Math.min(1,normalUpper((y-mu)/sig)))};
+}
+function stats(values){
+ const x=values.filter(v=>typeof v==='number'&&Number.isFinite(v)).sort((a,b)=>a-b),n=x.length;
+ const mean=n?x.reduce((s,v)=>s+v,0)/n:null;
+ const q=p=>{if(!n)return null;const j=(n-1)*p,k=Math.floor(j);return x[k]+(x[Math.min(k+1,n-1)]-x[k])*(j-k)};
+ return {n,missing:values.length-n,x,mean,sd:n>1?Math.sqrt(x.reduce((s,v)=>s+(v-mean)**2,0)/(n-1)):null,q25:q(.25),median:q(.5),q75:q(.75),min:x[0]??null,max:x.at(-1)??null};
+}
+function frequency(values){
+ const map=new Map();let missing=0;
+ for(const v of values)if(good(v))map.set(v,(map.get(v)||0)+1);else missing++;
+ const valid=values.length-missing;let cum=0;
+ const rows=[...map.entries()].sort(([a],[b])=>typeof a==='number'&&typeof b==='number'?a-b:String(a).localeCompare(String(b),'zh-CN',{numeric:true})).map(([v,n])=>{
+   cum+=n;return {v,n,pct:n/values.length,validPct:n/valid,cum:cum/valid};
+ });
+ return {rows,missing,valid,total:values.length};
+}
+function histogram(xs,bins){
+ if(!xs.length)return [];
+ const min=xs[0],max=xs.at(-1),m=min===max?1:bins,w=(max-min||1)/m;
+ const out=Array.from({length:m},(_,i)=>({lo:min+i*w,hi:min+(i+1)*w,n:0}));
+ for(const x of xs)out[Math.min(m-1,Math.floor((x-min)/w))].n++;
+ return out;
+}
+
+
+const $=s=>document.querySelector(s), e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=(v,d=2)=>v==null?'—':Number(v).toFixed(d), pct=v=>v==null?'—':(100*v).toFixed(1)+'%';
+const meta={
+ data:['数据视图','逐行查看合成数据，支持搜索与分页。'],vars:['变量视图','查看当前数据表的字段、测量类型、口径及缺失数。'],
+ freq:['频数分析','比较不同取值的数量、百分比和累计有效百分比。'],
+ desc:['描述性统计','比较均值、标准差、四分位数与最小最大值。'],
+ group:['分类汇总','先确定分组变量，再比较各组的分布与有效样本数。'],
+ norm:['正态性检验','查看 Shapiro–Wilk 结果，结合 Q–Q 图判断偏离。'],
+ dist:['数据分布','查看直方图和 Q–Q 图，比较形状、偏态和尾部。']
+};
+const presets={freq:['sex','site'],desc:['hba1c_pct','bmi'],group:['hba1c_pct'],norm:['sbp_mmhg','tg_mmol_l'],dist:['sbp_mmhg','tg_mmol_l']};
+const toolModes=Object.keys(presets);
+const state={views:{},mode:'norm',dataset:'baseline',picks:[],group:'site',bins:10,history:[],selected:null,search:'',page:0,dirty:false};
+const ds=()=>state.views[state.dataset], dsName=key=>key==='visits'?'就诊明细':'患者基线';
+const cols=()=>ds().cols, ci=k=>cols().findIndex(c=>c.k===k), label=k=>cols()[ci(k)]?.n??k;
+const pickCols=()=>cols().filter(c=>state.mode==='freq'?c.t==='cat'||['visit_count','visit_no'].includes(c.k):NUM.has(c.t));
+const title=(name,extra='')=>'<div class="card-head"><h2>'+e(name)+'</h2>'+extra+'</div>';
+function table(head,rows,opts={}){
+ const n=new Set(opts.numeric??[]), num=i=>n.has(i)?' class="num"':'';
+ return '<div class="table-wrap" role="region" aria-label="'+e(opts.label??'结果表')+'" tabindex="0"><table><thead><tr>'+head.map((h,i)=>'<th scope="col"'+num(i)+'>'+e(h)+'</th>').join('')+'</tr></thead><tbody>'+
+ rows.map((row,j)=>'<tr>'+row.map((v,i)=>'<td'+(opts.classes?.[i]?' class="'+opts.classes[i]+'"':num(i))+'>'+e(v??'—')+'</td>').join('')+'</tr>').join('')+
+ (rows.length?'':'<tr><td colspan="'+head.length+'" class="empty">没有匹配的记录</td></tr>')+
+ '</tbody></table></div>';
+}
+function controls(){
+ const box=$('#setup');
+ if(!toolModes.includes(state.mode)){box.innerHTML='';return}
+ const warning=state.dataset==='visits'?'<p class="warning span">当前按就诊计数，同一患者多次出现。'+(state.mode==='norm'?'正态性检验请切换到每人一行的患者基线。':'患者层统计请使用患者基线。')+'</p>':'';
+ const options=pickCols().map(c=>'<label class="chip"><input type="checkbox" name="var" value="'+c.k+'" '+(state.picks.includes(c.k)?'checked':'')+'>'+e(c.n)+'</label>').join('');
+ let special='';
+ if(state.mode==='group') special='<div class="control-group"><label for="group">分组变量</label><select id="group">'+cols().filter(c=>c.t==='cat').map(c=>'<option value="'+c.k+'" '+(state.group===c.k?'selected':'')+'>'+e(c.n)+'</option>').join('')+'</select></div>';
+ if(state.mode==='dist') special='<div class="control-group"><label for="bins">直方图组数</label><select id="bins">'+[6,8,10,12,16,20].map(n=>'<option '+(n===state.bins?'selected':'')+'>'+n+'</option>').join('')+'</select></div>';
+ const button='<button id="run" class="primary" type="button">运行分析 <span aria-hidden="true">›</span></button>';
+ box.innerHTML='<div class="card light">'+title('分析设置','<span class="tiny muted">'+ds().rows.length+' '+(state.dataset==='baseline'?'位患者':'次就诊')+'</span>')+'<div class="config">'+warning+'<div class="control-group '+(special?'span':'')+'"><div class="legend" id="varlegend">分析变量</div><div class="choices" role="group" aria-labelledby="varlegend">'+options+'</div></div>'+special+button+'<p class="help span" id="config-help"></p></div></div>';
+ box.querySelectorAll('input[name=var]').forEach(el=>el.addEventListener('change',()=>{state.picks=[...box.querySelectorAll('input:checked')].map(i=>i.value);changed()}));
+ if($('#group'))$('#group').onchange=()=>{state.group=$('#group').value;changed()};
+ if($('#bins'))$('#bins').onchange=()=>{state.bins=Number($('#bins').value);changed()};
+ $('#run').onclick=()=>run(false);updateControlNote();
+}
+function updateControlNote(){
+ const blocked=state.mode==='norm'&&state.dataset==='visits';
+ $('#run').disabled=blocked||!state.picks.length;
+ $('#config-help').textContent=blocked?'同一患者的多次观测不满足独立样本设定。':!state.picks.length?'至少选择一个分析变量。':state.dirty?'参数已改动，点“运行分析”更新输出。':'每个变量单独排除缺失值，结果可在本次会话输出中回看。';
+}
+function changed(){state.dirty=true;updateControlNote()}
+function setMode(mode){
+ state.mode=mode;state.page=0;state.search='';state.selected=null;state.dirty=false;
+ state.picks=(presets[mode]??[]).filter(k=>ci(k)>=0);
+ if(ci(state.group)<0)state.group='site';
+ update();
+}
+function update(){
+ document.querySelectorAll('[data-mode]').forEach(b=>b.dataset.mode===state.mode?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ $('#title').textContent=meta[state.mode][0];$('#subtitle').textContent=meta[state.mode][1];
+ $('#where').textContent='/ '+dsName(state.dataset);
+ $('#dataset').value=state.dataset;
+ controls();render();history();
+}
+function dataView(){
+ const result=$('#result'), v=ds(), rows=v.rows.filter(r=>!state.search||r.some(x=>good(x)&&String(x).toLowerCase().includes(state.search.toLowerCase())));
+ const size=25,pages=Math.ceil(rows.length/size);
+ state.page=Math.max(0,Math.min(Math.max(0,pages-1),state.page));
+ const start=state.page*size,slice=rows.slice(start,start+size);
+ if(!$('#query')){
+ result.innerHTML='<div class="card">'+title('样本数据','<input id="query" type="search" placeholder="搜索患者 ID、中心或药品" aria-label="搜索样本">')+'<div id="grid"></div><div class="foot"><span id="pageinfo"></span><div class="flex"><button id="backpage" class="quiet">上一页</button><button id="nextpage" class="quiet">下一页</button></div></div></div>';
+ $('#query').value=state.search;
+ $('#query').oninput=()=>{state.search=$('#query').value.trim();state.page=0;dataView()};
+ $('#backpage').onclick=()=>{state.page--;dataView()};$('#nextpage').onclick=()=>{state.page++;dataView()};
+ }
+ $('#grid').innerHTML=table(v.cols.map(c=>c.n),slice.map(row=>row.map((x,j)=>x==null?'—':['1','2'].includes(v.cols[j].t)?f(x,Number(v.cols[j].t)):x)),{label:'样本数据',numeric:v.cols.flatMap((c,i)=>NUM.has(c.t)?[i]:[])});
+ $('#pageinfo').textContent=rows.length?(start+1)+'–'+(start+slice.length)+' / '+rows.length+' 条':'0 条';
+ $('#backpage').disabled=state.page<=0;$('#nextpage').disabled=state.page+1>=pages;
+}
+function varsView(){
+ const dict=new Map(state.views.dictionary.rows.map(r=>[r[0],r[4]]));
+ const rows=cols().map((c,i)=>[c.k,c.n,NUM.has(c.t)?'定量':c.t==='cat'?'分类':c.t==='date'?'日期':'标识',ds().rows.filter(r=>!good(r[i])).length,dict.get(c.k)??'']);
+ $('#result').innerHTML='<div class="card">'+title('变量字典')+table(['变量名','中文标签','类型','缺失数','口径'],rows,{numeric:[3],classes:['colkey','','','','explanation'],label:'变量字典'})+'</div>';
+}
+function report(){
+ const {mode,picks,dataset,bins,group}=state,v=ds(), records=v.rows;
+ const get=(rows,k)=>rows.map(r=>r[ci(k)]), items=picks.map(k=>({k,name:label(k),s:stats(get(records,k))}));
+ const out={mode,dataset,picks:picks.slice(),labels:items.map(i=>i.name),group,bins,total:records.length,tables:[],charts:[],note:''};
+ const base=['有效 N','缺失 N','均值','标准差','P25','中位数','P75','最小值','最大值'];
+ const st=s=>[s.n,s.missing,f(s.mean),f(s.sd),f(s.q25),f(s.median),f(s.q75),f(s.min),f(s.max)];
+ const metricCols=[1,2,3,4,5,6,7,8,9];
+ if(mode==='desc'){
+   out.tables.push({title:'描述统计量',head:['变量',...base],rows:items.map(i=>[i.name,...st(i.s)]),numeric:metricCols});
+   out.note='标准差为样本标准差，分位数采用线性插值（R type 7）。';
+ }else if(mode==='freq'){
+   for(const item of items){const r=frequency(get(records,item.k)),head=['取值','频数','总百分比','有效百分比','累计有效百分比'];
+    const rows=r.rows.map(i=>[i.v,i.n,pct(i.pct),pct(i.validPct),pct(i.cum)]);
+    if(r.missing)rows.push(['（缺失）',r.missing,pct(r.missing/r.total),'—','—']);
+    rows.push(['合计',r.total,pct(r.total?1:null),pct(r.valid?1:null),'—']);
+    out.tables.push({title:item.name+' · 频数表',head,rows,numeric:[1,2,3,4]});
+   }
+   out.note='总百分比分母包含缺失，有效百分比分母不包含缺失；累计列按取值顺序计算。';
+ }else if(mode==='group'){
+   const sets=new Map();let skipped=0;
+   for(const r of records){const g=r[ci(group)];if(!good(g)){skipped++;continue}if(!sets.has(g))sets.set(g,[]);sets.get(g).push(r);}
+   for(const i of items){
+     const rows=[...sets.entries()].sort(([a],[b])=>String(a).localeCompare(String(b),'zh-CN')).map(([key,row])=>[key,...st(stats(get(row,i.k)))]);
+     rows.push(['有效分组合计',...st(stats(get([...sets.values()].flat(),i.k)))]);
+     out.tables.push({title:i.name+' · 按'+label(group)+'汇总',head:['分组',...base],rows,numeric:metricCols});
+   }
+   out.note='分组变量缺失排除 '+skipped+' 条；分析变量的缺失按组单独计数。分组差异不代表药物效果。';
+ }else if(mode==='norm'){
+   const rows=items.map(i=>{
+     const v=shapiro(i.s.x), msg=!v?'无法检验（样本不足或常数）':v.p<.05?'检出偏离正态':'未检出显著偏离';
+     return [i.name,i.s.n,i.s.missing,v?f(v.w,4):'—',v?(v.p<.001?'<0.001':f(v.p,3)):'—',msg];
+   });
+   out.tables.push({title:'Shapiro–Wilk 检验',head:['变量','有效 N','缺失 N','W','p 值','判读（α = 0.05）'],rows,numeric:[1,2,3,4]});
+   out.charts=items.map(i=>({name:i.name,kind:'qq',x:i.s.x}));
+   out.note='p 值为近似计算；未检出偏离不等于证明正态。请结合图形判断。';
+ }else if(mode==='dist'){
+   out.tables.push({title:'分布概览',head:['变量',...base],rows:items.map(i=>[i.name,...st(i.s)]),numeric:metricCols});
+   out.charts=items.flatMap(i=>[{name:i.name,kind:'hist',x:i.s.x},{name:i.name,kind:'qq',x:i.s.x}]);
+   out.note='直方图按变量自身范围等宽分箱，最右一箱含最大值；Q–Q 图参考线通过样本第 25、75 百分位。';
+ }
+ return out;
+}
+function run(example){
+ if(!state.picks.length||state.mode==='norm'&&state.dataset==='visits')return;
+ const r=report();r.id=Date.now().toString(36)+'-'+state.history.length;r.example=example;
+ state.history.unshift(r);state.history=state.history.slice(0,12);state.selected=r;state.dirty=false;
+ updateControlNote();render();history();
+}
+function history(){
+ const bar=$('#history');bar.innerHTML=state.history.length?state.history.map((r,i)=>'<button type="button" class="navbtn" data-r="'+r.id+'"><span class="icon" aria-hidden="true">'+String(state.history.length-i).padStart(2,'0')+'</span><span title="'+e(r.labels.join(' / '))+'">'+e(meta[r.mode][0])+' · '+e(dsName(r.dataset))+'</span></button>').join(''):'<p class="tiny muted hist-none">运行后出现分析记录</p>';
+ bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const r=state.history.find(r=>r.id===b.dataset.r);
+  Object.assign(state,{dataset:r.dataset,mode:r.mode,picks:r.picks.slice(),group:r.group,bins:r.bins,dirty:false,selected:r});update();
+ });
+}
+
+
+function draw(chart,bins){
+ const x=chart.x;
+ const heading=e(chart.name+' · '+(chart.kind==='qq'?'正态 Q–Q 图':'直方图'));
+ if(x.length<2||x[0]===x.at(-1))return '<figure class="viz"><figcaption>'+heading+'</figcaption><p class="help">有效值太少或为常数，无法绘图。</p></figure>';
+ const W=424,H=194,l=44,r=410,t=12,b=145;
+ const lines=[],marks=[];
+ const axis=(fx,fy,xvals,yvals,xFormat,yFormat)=>{
+   for(const y of yvals){const sy=fy(y);lines.push('<path d="M'+l+' '+sy+'H'+r+'" stroke="#e5edf5"/><text x="'+(l-6)+'" y="'+(sy+3)+'" text-anchor="end">'+e(yFormat(y))+'</text>');}
+   for(const a of xvals)lines.push('<text x="'+fx(a)+'" y="'+(b+15)+'" text-anchor="middle">'+e(xFormat(a))+'</text>');
+   lines.push('<path d="M'+l+' '+t+'V'+b+'H'+r+'" fill="none" stroke="#a3b7cd"/>');
+ };
+ const xy=(range,min,max)=>v=>range[0]+(v-min)/(max-min)*(range[1]-range[0]);
+ const steps=(lo,hi)=>Array.from({length:5},(_,i)=>lo+(hi-lo)*i/4);
+ const tiny=v=>Number(Number(v).toPrecision(4)).toString();
+ let xText,yText;
+ if(chart.kind==='hist'){
+   const data=histogram(x,bins), X=xy([l,r],x[0],x.at(-1)),top=Math.max(4,Math.ceil(Math.max(...data.map(z=>z.n))/4)*4),Y=xy([b,t],0,top);
+   axis(X,Y,steps(x[0],x.at(-1)),steps(0,top),tiny,String);
+   for(const z of data){
+     marks.push('<rect x="'+(X(z.lo)+1)+'" y="'+Y(z.n)+'" width="'+Math.max(1,X(z.hi)-X(z.lo)-2)+'" height="'+(b-Y(z.n))+'" rx="2" fill="#6093d4"><title>'+e(tiny(z.lo)+'–'+tiny(z.hi)+'：'+z.n+' 条')+'</title></rect>');
+   }
+   xText='观测值';yText='频数';
+ }else{
+   const Z=x.map((_,i)=>inv((i+.5)/x.length)), X=xy([l,r],Z[0],Z.at(-1)),Y=xy([b,t],x[0],x.at(-1));
+   axis(X,Y,steps(Z[0],Z.at(-1)),steps(x[0],x.at(-1)),z=>f(z,1),tiny);
+   const st=stats(x),mid=(st.q25+st.q75)/2,m=(st.q75-st.q25)/(2*inv(.75));
+   const lo=m>0?Math.max(Z[0],(x[0]-mid)/m):Z[0],hi=m>0?Math.min(Z.at(-1),(x.at(-1)-mid)/m):Z.at(-1);
+   if(hi>=lo)marks.push('<path d="M'+X(lo)+' '+Y(mid+m*lo)+'L'+X(hi)+' '+Y(mid+m*hi)+'" stroke="#9c651b" stroke-dasharray="4 3" fill="none"/>');
+   for(let i=0;i<x.length;i++)marks.push('<circle cx="'+X(Z[i])+'" cy="'+Y(x[i])+'" r="2.1" fill="#2866b5" opacity=".61"><title>'+e('观测 '+tiny(x[i])+'；理论 '+f(Z[i],2))+'</title></circle>');
+   xText='理论正态分位数';yText='观测值';
+ }
+ const svg='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true" fill="#52677e" font-size="10" font-family="system-ui,sans-serif">'+lines.join('')+marks.join('')+'<text x="'+((l+r)/2)+'" y="181" text-anchor="middle">'+xText+'</text></svg>';
+ return '<figure class="viz"><figcaption>'+heading+' <span class="muted tiny">N = '+x.length+'</span></figcaption><p class="help">'+yText+'</p>'+svg+'</figure>';
+}
+function render(){
+ const el=$('#result');
+ if(state.mode==='data'){dataView();return}
+ if(state.mode==='vars'){varsView();return}
+ const r=state.selected;
+ if(!r){el.innerHTML='<div class="card">'+title('分析输出')+'<div class="empty">选择变量并运行分析，结果将在这里显示。</div></div>';return}
+ const message=r.example?'· 预置示例，变更变量后可重新运行':'';
+ const tables=r.tables.map((t,i)=>'<div class="card">'+title(t.title,i===0?'<span class="tiny muted">'+e(dsName(r.dataset))+'</span>':'')+table(t.head,t.rows,{numeric:t.numeric,label:t.title})+'</div>').join('');
+ const charts=r.charts.length?'<div class="card">'+title('分布图形')+'<div class="result-grid">'+r.charts.map(c=>draw(c,r.bins)).join('')+'</div></div>':'';
+ el.innerHTML='<div class="card"><div class="card-head"><div><h2 class="output-title">分析输出</h2><div class="meta"><span>'+e(dsName(r.dataset))+' · '+r.total+' 条输入记录 '+e(message)+'</span></div></div><button id="save-output" class="quiet" type="button">下载结果 CSV</button></div><div class="foot">'+e(r.note)+'</div></div>'+tables+charts;
+ $('#save-output').onclick=()=>save(r);
+}
+function save(r){
+ const rows=[['分析',meta[r.mode][0]],['数据集',dsName(r.dataset)],['输入记录',r.total],['口径',r.note],[]];
+ for(const t of r.tables)rows.push([t.title],t.head,...t.rows,[]);
+ const escape=v=>{const s=String(v??'');return '"'+s.replaceAll('"','""')+'"'};
+ const blob=new Blob(['\ufeff'+rows.map(r=>r.map(escape).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob), a=document.createElement('a');a.href=url;a.download='research-'+r.mode+'-results.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+for(const b of document.querySelectorAll('[data-mode]'))b.disabled=true;
+$('#dataset').disabled=true;
+fetch('./preview-data.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{
+ state.views=Object.fromEntries(data.views.map(v=>[v.id,v]));$('#status').hidden=true;
+ document.querySelectorAll('[data-mode]').forEach(b=>{b.disabled=false;b.onclick=()=>setMode(b.dataset.mode)});
+ $('#dataset').disabled=false;
+ $('#dataset').onchange=()=>{
+  state.dataset=$('#dataset').value;
+  if($('#query'))$('#query').value='';
+  setMode(state.mode);
+ };
+ setMode('norm');run(true);
+}).catch(err=>{console.error(err);$('#status').textContent='无法载入样本，请刷新网页，或先下载样本 Excel。'});
+</script>
+</body></html>
